@@ -108,6 +108,16 @@ section:not(.hero){grid-template-columns:12rem minmax(0,1fr);column-gap:3rem}
 .lb .close{display:block;margin:.6rem auto 0;font:inherit;color:#fff;background:none;border:1px solid #fff;border-radius:999px;padding:.4rem 1rem;cursor:pointer}
 @media(prefers-reduced-motion:reduce){.ph img{transition:none}}
 .ab{text-transform:none}
+
+/* violet + purple-pink theme */
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark;--bg:#3a1a5c;--ink:#f8eef8;--soft:#dcc6e8;--sage:#7b3fc4;--blue:#5a2a9e;--apri:#c0358c;--blush:#8e2f8a}
+body{background:linear-gradient(180deg,#2e1258 0%,#5a1f78 50%,#8a2368 100%);min-height:100vh}
+.wash i,:root[data-theme=light] .wash i,:root[data-theme=dark] .wash i{opacity:.4}
+.card{background:rgba(255,255,255,.06)}
+.pill{background:#c2347f;color:#fff}.pill.soft{background:none;color:var(--ink);border-color:var(--ink)}
+.dots li::before{background:#e0559f}.dots li:nth-child(2n)::before{background:#a56ee8}.dots li:nth-child(3n)::before{background:#f08ac0}
+section:not(.hero),footer{border-color:rgba(248,238,248,.18)!important}
+#lb::backdrop,.lb::backdrop{background:rgba(25,8,40,.88)}
 </style>
 </head>
 <body>
