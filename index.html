@@ -1,109 +1,94 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Samsam Dirie</title>
-  <meta name="description" content="Samsam Dirie: software engineer at Microsoft, novice DJ, pickleball convert, Minnesota raised.">
-  <meta property="og:title" content="Samsam Dirie">
-  <meta property="og:description" content="Software engineer, novice DJ, pickleball convert.">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌺</text></svg>">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;1,7..72,400&display=swap" rel="stylesheet">
-  <link href="style.css" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Samsam Dirie</title>
+<meta name="description" content="Samsam Dirie: software engineer at Microsoft, novice DJ, pickleball convert.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌺</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Libre+Franklin:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f2e6e3,#2a2427);--ink:light-dark(#3d3533,#efe4e0);--soft:light-dark(#76696a,#bfb0ad);--sage:#b7c4a8;--blue:#a9b8c9;--apri:#e8c4a6;--blush:#d9a9ac}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "Libre Caslon Text",Georgia,serif;overflow-x:clip;position:relative}
+.wash{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.wash i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.75}
+.wash i:nth-child(1){width:46vw;height:46vw;background:var(--sage);top:-12vw;left:-10vw}
+.wash i:nth-child(2){width:38vw;height:38vw;background:var(--blue);top:30vh;right:-12vw}
+.wash i:nth-child(3){width:34vw;height:34vw;background:var(--apri);bottom:-14vw;left:25vw}
+@media(prefers-color-scheme:dark){.wash i{opacity:.28}}:root[data-theme=dark] .wash i{opacity:.28}:root[data-theme=light] .wash i{opacity:.75}
+a{color:inherit}a:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:4px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 clamp(1.25rem,5vw,3rem)}
+nav{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;padding:1.75rem 0;font:500 15px "Libre Franklin",sans-serif}
+nav div{display:flex;gap:1.75rem;flex-wrap:wrap}nav a{text-decoration:none;color:var(--soft)}nav a:hover{color:var(--ink)}
+.brand{font:italic 400 1.3rem "Libre Caslon Text",Georgia,serif}
+h1,h2,h3{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400}
+.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(2rem,6vw,5rem);align-items:end;padding:clamp(2rem,7vw,5rem) 0 clamp(4rem,10vw,8rem)}
+h1{font-size:clamp(3rem,8vw,5.6rem);line-height:1;margin:0 0 1.75rem;letter-spacing:-.01em}
+.lede{font-style:italic;font-size:1.15rem;max-width:30rem;color:var(--soft);margin:0}
+.arch{margin:0;justify-self:end;width:min(100%,340px)}
+.art{font-style:normal!important;width:100%;aspect-ratio:4/5;border-radius:999px 999px 18px 18px;background:radial-gradient(circle at 30% 25%,var(--apri),transparent 55%),radial-gradient(circle at 75% 70%,var(--blue),transparent 60%),radial-gradient(circle at 20% 85%,var(--sage),transparent 55%),var(--blush);display:grid;place-items:center;font:italic 400 clamp(6rem,14vw,9rem)/1 "Libre Caslon Text",Georgia,serif;color:rgba(61,53,51,.75)}
+.arch figcaption{font:italic 1.05rem "Libre Caslon Text",Georgia,serif;color:var(--soft);margin-top:.6rem;text-align:right}
+section{padding:clamp(3rem,7vw,5rem) 0}
+h2{font-size:clamp(1.9rem,4vw,2.6rem);margin:0 0 1.5rem;line-height:1}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2rem 4rem}
+.about p{margin:0 0 1rem;max-width:32rem}
+.dots{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;color:var(--soft)}
+.dots li::before{content:"";display:inline-block;width:.6rem;height:.6rem;border-radius:50%;margin-right:.5rem;background:var(--sage)}
+.dots li:nth-child(2n)::before{background:var(--blush)}.dots li:nth-child(3n)::before{background:var(--blue)}
+.work{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1.25rem}
+.card{background:color-mix(in srgb,var(--bg) 70%,transparent);backdrop-filter:blur(6px);padding:1.6rem;border-radius:22px}
+.card .when{font:14px "Libre Franklin",sans-serif;color:var(--soft)}
+.card h3{font-size:1.25rem;font-weight:700;line-height:1.15;margin:.3rem 0 .2rem}
+.card .at{font-style:italic;color:var(--soft);font-family:"Libre Caslon Text",Georgia,serif;font-size:1.1rem}
+.card p{margin:.7rem 0 0;font-size:15.5px}
+.link{font:500 15px "Libre Franklin",sans-serif;display:inline-block;margin-top:1.75rem;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2rem 4rem;align-items:start}
+.split p{max-width:30rem;margin:0}
+.pill{font-family:"Libre Franklin",sans-serif;display:inline-block;text-decoration:none;padding:.85rem 1.6rem;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:500;margin-top:1.25rem}
+.pill.soft{background:none;color:var(--ink);border:1px solid var(--ink)}
+.player{grid-column:1/-1;width:100%;border:0;border-radius:18px;margin-top:1rem}
+footer{padding:3rem 0 3.5rem;color:var(--soft);font:14px "Libre Franklin",sans-serif}
+@media(max-width:720px){.hero,.about,.split{grid-template-columns:1fr}.arch{justify-self:start;width:min(80%,280px);order:-1}}
+</style>
 </head>
 <body>
-  <a class="skip" href="#about">Skip to content</a>
-
-  <header class="top">
-    <a class="mark" href="#top">sd</a>
-    <nav aria-label="Main">
-      <a href="#about">about</a>
-      <a href="#mixing">mixing</a>
-      <a href="#work">work</a>
-      <a href="#connect">connect</a>
-    </nav>
-  </header>
-
-  <main id="top">
-    <section class="hero">
-      <div class="hero-text">
-        <p class="hello">hi there 👋🏾 i'm</p>
-        <h1>samsam dirie</h1>
-        <p class="lede">Software engineer at Microsoft, working on the AI infrastructure behind Microsoft 365 Copilot. Off the clock I'm a novice DJ, a pickleball convert, and always hunting for the next good meal.</p>
-      </div>
-      <figure class="record" aria-label="A spinning vinyl record">
-        <div class="vinyl">
-          <span class="label">sd</span>
-        </div>
-      </figure>
-    </section>
-
-    <section id="about" class="about">
-      <h2>about</h2>
-      <div class="prose">
-        <p>I'm a first-generation Somali-American, born in Erie, Pennsylvania and raised in the Twin Cities, Minnesota. I studied Computer Science at Tufts University and now work as a software engineer at Microsoft.</p>
-        <p>I care about entrepreneurship, Black people in tech, and how surveillance policy shapes our lives. When I'm not working you'll find me watching films, travelling, eating my way through a new city, on a pickleball court, or behind the decks.</p>
-      </div>
-      <ul class="tags" aria-label="Things I'm into">
-        <li>software</li>
-        <li>dj'ing</li>
-        <li>pickleball</li>
-        <li>travel</li>
-        <li>food</li>
-        <li>film</li>
-      </ul>
-    </section>
-
-    <section id="mixing" class="mixing">
-      <div class="mixing-text">
-        <h2>what i'm mixing 🎧</h2>
-        <p>I'm still learning my way around the decks. This is the playlist I keep coming back to when I practice.</p>
-      </div>
-      <iframe title="Apple Music playlist Samsam is mixing" allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write" height="450" loading="lazy" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation" src="https://embed.music.apple.com/us/playlist/replay-2021/pl.rp-zLLATXYJWbjp"></iframe>
-    </section>
-
-    <section id="work" class="work">
-      <h2>work</h2>
-      <ol class="timeline">
-        <li>
-          <p class="when">2024 to now</p>
-          <h3>Software Engineer II, Signals</h3>
-          <p class="where">Microsoft</p>
-          <p>Speeding up the UserContext APIs behind Microsoft 365 Copilot and evaluating how different context models change Copilot's answers. I also made the Compact Signal Store SDK, which handles billions of signals a day, more reliable, and built its signal-deletion path for ClearData privacy compliance.</p>
-        </li>
-        <li>
-          <p class="when">2020 to 2024</p>
-          <h3>Software Engineer I/II, Hardware as a Service</h3>
-          <p class="where">Microsoft</p>
-          <p>Raised repair-ticket accuracy across 10 fault codes from 11% to over 95%, so datacenter technicians knew exactly what to fix on critical servers. Built an Azure web app that tracks hardware availability across the global fleet, and piloted a two-hour repair window in the ticketing system.</p>
-        </li>
-        <li>
-          <p class="when">2018 to 2019</p>
-          <h3>Discrete Mathematics Teaching Assistant</h3>
-          <p class="where">Tufts University, Department of Computer Science</p>
-          <p>Held office hours and review sessions, and graded weekly problem sets and exams.</p>
-        </li>
-        <li>
-          <p class="when">Class of 2020</p>
-          <h3>B.S. Computer Science</h3>
-          <p class="where">Tufts University</p>
-          <p>Dean's List, National Society of Black Engineers, and WMFO freeform radio.</p>
-        </li>
-      </ol>
-      <a class="button" href="resume.pdf">Download my resume (PDF)</a>
-    </section>
-
-    <section id="connect" class="connect">
-      <h2>let's connect</h2>
-      <p>The best way to reach me is LinkedIn. Say hi, I'd love to hear from you.</p>
-      <a class="button big" href="https://www.linkedin.com/in/sdirie">Message me on LinkedIn</a>
-    </section>
-  </main>
-
-  <footer>
-    <p>samsam dirie, 2026 🌺</p>
-  </footer>
+<div class="wash" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="wrap">
+<nav><span class="brand">samsam</span><div><a href="#about">about</a><a href="#work">work</a><a href="#listen">listen</a><a href="#hello">say hello</a></div></nav>
+<section class="hero">
+<div><h1>Samsam Dirie</h1><p class="lede">Software engineer at Microsoft, working on the AI infrastructure behind Microsoft 365 Copilot. Novice DJ, pickleball convert, always hunting for the next good meal.</p></div>
+<figure class="arch"><div class="art" aria-hidden="true">S</div><figcaption>Twin Cities raised, Somali rooted</figcaption></figure>
+</section>
+<section id="about"><h2>A little about me</h2>
+<div class="about">
+<div><p>I'm a first-generation Somali-American, born in Erie, Pennsylvania and raised in the Twin Cities, Minnesota. I studied Computer Science at Tufts University and now work as a software engineer at Microsoft.</p>
+<p>I care about entrepreneurship, Black people in tech, and how surveillance policy shapes our lives.</p></div>
+<div><p>When I'm not working, you'll find me somewhere among these:</p>
+<ul class="dots"><li>film</li><li>travel</li><li>food</li><li>pickleball</li><li>dj'ing</li><li>music</li></ul></div>
+</div></section>
+<section id="work"><h2>Work</h2>
+<div class="work">
+<div class="card"><span class="when">2024 to now</span><h3>Software Engineer II, Signals</h3><span class="at">Microsoft</span><p>Speeding up the UserContext APIs behind Microsoft 365 Copilot, evaluating how context models change its answers, and making the Compact Signal Store SDK more reliable at billions of signals a day.</p></div>
+<div class="card"><span class="when">2020 to 2024</span><h3>Software Engineer, Hardware as a Service</h3><span class="at">Microsoft</span><p>Raised repair-ticket accuracy across 10 fault codes from 11% to over 95%, built a fleet hardware tracker on Azure, and piloted a two-hour repair window.</p></div>
+<div class="card"><span class="when">Class of 2020</span><h3>B.S. Computer Science</h3><span class="at">Tufts University</span><p>Dean's List, National Society of Black Engineers, WMFO freeform radio, and a year as a Discrete Math teaching assistant.</p></div>
+</div>
+<a class="link" href="resume.pdf">Download my resume (PDF)</a>
+</section>
+<section id="listen" class="split">
+<h2>What I'm mixing</h2>
+<div><p>I'm still learning my way around the decks. This is the playlist I keep coming back to when I practice.</p>
+<a class="pill soft" href="https://music.apple.com/us/playlist/replay-2021/pl.rp-zLLATXYJWbjp">Listen on Apple Music</a></div>
+<iframe class="player" title="Apple Music playlist Samsam is mixing" allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write" height="450" loading="lazy" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation" src="https://embed.music.apple.com/us/playlist/replay-2021/pl.rp-zLLATXYJWbjp"></iframe>
+</section>
+<section id="hello" class="split">
+<h2>Say hello</h2>
+<div><p>The best way to reach me is LinkedIn. I'd love to hear from you.</p>
+<a class="pill" href="https://www.linkedin.com/in/sdirie">Message me on LinkedIn</a></div>
+</section>
+<footer>© 2026 Samsam Dirie</footer>
+</div>
 </body>
 </html>
