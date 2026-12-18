@@ -7,12 +7,12 @@
 <meta name="description" content="Samsam Dirie: software engineer at Microsoft, novice DJ, pickleball convert.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌺</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Libre+Franklin:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f2e6e3,#2a2427);--ink:light-dark(#3d3533,#efe4e0);--soft:light-dark(#76696a,#bfb0ad);--sage:#b7c4a8;--blue:#a9b8c9;--apri:#e8c4a6;--blush:#d9a9ac}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "Libre Caslon Text",Georgia,serif;overflow-x:clip;position:relative}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.65 "EB Garamond",Garamond,Georgia,serif;overflow-x:clip;position:relative}
 .wash{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
 .wash i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.75}
 .wash i:nth-child(1){width:46vw;height:46vw;background:var(--sage);top:-12vw;left:-10vw}
@@ -21,16 +21,16 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "Libre Caslon
 @media(prefers-color-scheme:dark){.wash i{opacity:.28}}:root[data-theme=dark] .wash i{opacity:.28}:root[data-theme=light] .wash i{opacity:.75}
 a{color:inherit}a:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:4px}
 .wrap{max-width:1100px;margin:0 auto;padding:0 clamp(1.25rem,5vw,3rem)}
-nav{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;padding:1.75rem 0;font:500 15px "Libre Franklin",sans-serif}
+nav{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;padding:1.75rem 0;font:500 15px "EB Garamond",Garamond,Georgia,serif}
 nav div{display:flex;gap:1.75rem;flex-wrap:wrap}nav a{text-decoration:none;color:var(--soft)}nav a:hover{color:var(--ink)}
-.brand{font:italic 400 1.3rem "Libre Caslon Text",Georgia,serif}
-h1,h2,h3{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400}
+.brand{font:italic 400 1.3rem "EB Garamond",Garamond,Georgia,serif}
+h1,h2,h3{font-family:"EB Garamond",Garamond,Georgia,serif;font-weight:400}
 .hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(2rem,6vw,5rem);align-items:end;padding:clamp(2rem,7vw,5rem) 0 clamp(4rem,10vw,8rem)}
 h1{font-size:clamp(3rem,8vw,5.6rem);line-height:1;margin:0 0 1.75rem;letter-spacing:-.01em}
 .lede{font-style:italic;font-size:1.15rem;max-width:30rem;color:var(--soft);margin:0}
 .arch{margin:0;justify-self:end;width:min(100%,340px)}
-.art{display:block;height:auto;object-fit:cover;object-position:50% 70%;width:100%;aspect-ratio:4/5;border-radius:999px 999px 18px 18px;background:radial-gradient(circle at 30% 25%,var(--apri),transparent 55%),radial-gradient(circle at 75% 70%,var(--blue),transparent 60%),radial-gradient(circle at 20% 85%,var(--sage),transparent 55%),var(--blush);display:grid;place-items:center;font:italic 400 clamp(6rem,14vw,9rem)/1 "Libre Caslon Text",Georgia,serif;color:rgba(61,53,51,.75)}
-.arch figcaption{font:italic 1.05rem "Libre Caslon Text",Georgia,serif;color:var(--soft);margin-top:.6rem;text-align:right}
+.art{display:block;height:auto;object-fit:cover;object-position:50% 70%;width:100%;aspect-ratio:4/5;border-radius:999px 999px 18px 18px;background:radial-gradient(circle at 30% 25%,var(--apri),transparent 55%),radial-gradient(circle at 75% 70%,var(--blue),transparent 60%),radial-gradient(circle at 20% 85%,var(--sage),transparent 55%),var(--blush);display:grid;place-items:center;font:italic 400 clamp(6rem,14vw,9rem)/1 "EB Garamond",Garamond,Georgia,serif;color:rgba(61,53,51,.75)}
+.arch figcaption{font:italic 1.05rem "EB Garamond",Garamond,Georgia,serif;color:var(--soft);margin-top:.6rem;text-align:right}
 section{padding:clamp(3rem,7vw,5rem) 0}
 h2{font-size:clamp(1.9rem,4vw,2.6rem);margin:0 0 1.5rem;line-height:1}
 .about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2rem 4rem}
@@ -40,17 +40,17 @@ h2{font-size:clamp(1.9rem,4vw,2.6rem);margin:0 0 1.5rem;line-height:1}
 .dots li:nth-child(2n)::before{background:var(--blush)}.dots li:nth-child(3n)::before{background:var(--blue)}
 .work{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1.25rem}
 .card{background:color-mix(in srgb,var(--bg) 70%,transparent);backdrop-filter:blur(6px);padding:1.6rem;border-radius:22px}
-.card .when{font:14px "Libre Franklin",sans-serif;color:var(--soft)}
-.card h3{font-size:1.25rem;font-weight:700;line-height:1.15;margin:.3rem 0 .2rem}
-.card .at{font-style:italic;color:var(--soft);font-family:"Libre Caslon Text",Georgia,serif;font-size:1.1rem}
-.card p{margin:.7rem 0 0;font-size:15.5px}
-.link{font:500 15px "Libre Franklin",sans-serif;display:inline-block;margin-top:1.75rem;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px}
+.card .when{font:italic 15px "EB Garamond",Garamond,Georgia,serif;color:var(--soft)}
+.card h3{font-size:1.4rem;font-weight:500;line-height:1.15;margin:.3rem 0 .2rem}
+.card .at{font-style:italic;color:var(--soft);font-family:"EB Garamond",Garamond,Georgia,serif;font-size:1.1rem}
+.card p{margin:.7rem 0 0;font-size:18px}
+.link{font:500 15px "EB Garamond",Garamond,Georgia,serif;display:inline-block;margin-top:1.75rem;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px}
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2rem 4rem;align-items:start}
 .split p{max-width:30rem;margin:0}
-.pill{font-family:"Libre Franklin",sans-serif;display:inline-block;text-decoration:none;padding:.85rem 1.6rem;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:500;margin-top:1.25rem}
+.pill{font-family:"EB Garamond",Garamond,Georgia,serif;display:inline-block;text-decoration:none;padding:.85rem 1.6rem;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:500;margin-top:1.25rem}
 .pill.soft{background:none;color:var(--ink);border:1px solid var(--ink)}
 .player{grid-column:1/-1;width:100%;border:0;border-radius:18px;margin-top:1rem}
-footer{padding:3rem 0 3.5rem;color:var(--soft);font:14px "Libre Franklin",sans-serif}
+footer{padding:3rem 0 3.5rem;color:var(--soft);font:14px "EB Garamond",Garamond,Georgia,serif}
 @media(max-width:720px){.hero,.about,.split{grid-template-columns:1fr}.arch{justify-self:start;width:min(80%,280px);order:-1}}
 
 /* classic margins */
@@ -59,7 +59,7 @@ footer{padding:3rem 0 3.5rem;color:var(--soft);font:14px "Libre Franklin",sans-s
 .arch{width:clamp(170px,26vw,240px)}
 h1{font-size:clamp(2.6rem,7vw,4.2rem);margin-bottom:1rem}
 section:not(.hero){display:grid;grid-template-columns:10rem minmax(0,1fr);gap:1rem 2.5rem;padding:3rem 0;border-top:1px solid color-mix(in srgb,var(--ink) 18%,transparent)}
-section:not(.hero) h2{font:600 15px/1.4 "Libre Franklin",sans-serif;margin:.35rem 0 0}
+section:not(.hero) h2{font:italic 400 18px/1.4 "EB Garamond",Garamond,Georgia,serif;margin:.35rem 0 0}
 .about,.split{display:block}.about>div+div{margin-top:1rem}
 .work{grid-template-columns:1fr;gap:1rem}
 .card{padding:0 0 1.5rem;background:none;backdrop-filter:none;border-radius:0}
