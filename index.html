@@ -143,12 +143,16 @@ section.gift{display:flex!important;flex-wrap:wrap;align-items:center;gap:1rem 2
 @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.box .lid{transition:none}.giftbtn:hover .lid{animation:none}.giftq{animation:none}}
 h1.brand{margin:0;font-size:1.5rem;line-height:1.2;letter-spacing:0}
+nav{display:grid!important;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center}
+nav>div{justify-self:end}
+.avatar{width:56px;height:56px;border-radius:50%;object-fit:cover;object-position:50% 70%;border:2px solid color-mix(in srgb,var(--ink) 70%,transparent);display:block}
+@media(max-width:640px){nav{grid-template-columns:minmax(0,1fr) auto}nav>div{grid-column:1/-1;justify-self:start}.avatar{width:44px;height:44px}}
 </style>
 </head>
 <body>
 <div class="wash" aria-hidden="true"><i></i><i></i><i></i></div>
 <div class="wrap">
-<nav><h1 class="brand">Samsam Dirie</h1><div><a href="#about">about</a><a href="#photos">photos</a><a href="#listen">listen</a><a href="#hello">say hello</a><a href="#work">work</a></div></nav>
+<nav><h1 class="brand">Samsam Dirie</h1><img class="avatar" src="assets/samsam.jpg" alt="Samsam Dirie" width="56" height="56"><div><a href="#about">about</a><a href="#photos">photos</a><a href="#listen">listen</a><a href="#hello">say hello</a><a href="#work">work</a></div></nav>
 <section class="gift" aria-label="a little gift">
 <button type="button" id="giftbtn" class="giftbtn" aria-expanded="false" aria-controls="giftq">
 <span class="flower" aria-hidden="true">🌺</span>
