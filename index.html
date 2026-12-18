@@ -68,6 +68,32 @@ section:not(.hero) h2{font:italic 400 18px/1.4 "EB Garamond",Garamond,Georgia,se
 .player{grid-column:2!important}
 footer{border-top:1px solid color-mix(in srgb,var(--ink) 18%,transparent);padding-top:2rem}
 @media(max-width:640px){section:not(.hero){grid-template-columns:1fr;gap:.5rem}#work>.link,.player{grid-column:1!important}.hero{grid-template-columns:1fr}}
+
+/* lowercase, low profile */
+body{text-transform:lowercase}
+h1{font-size:clamp(2.2rem,5vw,3.2rem);font-weight:400;margin-bottom:.75rem}
+.lede{font-style:normal;font-size:1.05rem}
+.hero{padding:clamp(2.5rem,6vw,4rem) 0}
+.arch{width:clamp(150px,22vw,200px)}
+.card h3{font-size:1.2rem;font-weight:400}
+.card .at{font-size:1rem}
+.pill{padding:.6rem 1.2rem;font-size:1rem}
+
+/* wide, landscape */
+.wrap{max-width:none;padding:0 clamp(1rem,3vw,2.5rem)}
+.hero{grid-template-columns:minmax(0,1fr) auto;padding:clamp(2rem,5vw,3.5rem) 0}
+section:not(.hero){grid-template-columns:12rem minmax(0,1fr);column-gap:3rem}
+.about{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 3rem}
+.about>div+div{margin-top:0}
+.about p{max-width:none}
+.work{grid-template-columns:repeat(3,minmax(0,1fr));gap:2.5rem}
+.split{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem 3rem;align-items:start}
+.split p{max-width:36rem}
+#listen{grid-template-columns:12rem minmax(0,1fr) minmax(0,1.2fr)}
+#listen .player{grid-column:3!important;grid-row:1;margin-top:0}
+.lede{max-width:40rem}
+@media(max-width:900px){.work{grid-template-columns:1fr}.about,.split{grid-template-columns:1fr!important}#listen{grid-template-columns:1fr}#listen .player{grid-column:1!important;grid-row:auto}}
+@media(max-width:640px){section:not(.hero){grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -75,14 +101,14 @@ footer{border-top:1px solid color-mix(in srgb,var(--ink) 18%,transparent);paddin
 <div class="wrap">
 <nav><span class="brand">samsam</span><div><a href="#about">about</a><a href="#work">work</a><a href="#listen">listen</a><a href="#hello">say hello</a></div></nav>
 <section class="hero">
-<div><h1>Samsam Dirie</h1><p class="lede">Software engineer at Microsoft, working on the AI infrastructure behind Microsoft 365 Copilot. Novice DJ, pickleball convert, always hunting for the next good meal.</p></div>
+<div><h1>Samsam Dirie</h1><p class="lede">Software engineer at Microsoft, working on the ai infrastructure behind microsoft 365 copilot. novice dj, pickleball convert, always looking for the next good meal.</p></div>
 <figure class="arch"><img class="art" src="assets/samsam.jpg" alt="Samsam on a city street, flashing a peace sign" width="720" height="900"><figcaption>Twin Cities raised, Somali rooted</figcaption></figure>
 </section>
-<section id="about"><h2>A little about me</h2>
+<section id="about"><h2>about</h2>
 <div class="about">
 <div><p>I'm a first-generation Somali-American, born in Erie, Pennsylvania and raised in the Twin Cities, Minnesota. I studied Computer Science at Tufts University and now work as a software engineer at Microsoft.</p>
 <p>I care about entrepreneurship, Black people in tech, and how surveillance policy shapes our lives.</p></div>
-<div><p>When I'm not working, you'll find me somewhere among these:</p>
+<div><p>when i'm not working:</p>
 <ul class="dots"><li>film</li><li>travel</li><li>food</li><li>pickleball</li><li>dj'ing</li><li>music</li></ul></div>
 </div></section>
 <section id="work"><h2>Work</h2>
