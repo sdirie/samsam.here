@@ -29,8 +29,7 @@ h1,h2,h3{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400}
 h1{font-size:clamp(3rem,8vw,5.6rem);line-height:1;margin:0 0 1.75rem;letter-spacing:-.01em}
 .lede{font-style:italic;font-size:1.15rem;max-width:30rem;color:var(--soft);margin:0}
 .arch{margin:0;justify-self:end;width:min(100%,340px)}
-.art{font-style:normal!important;width:100%;aspect-ratio:4/5;border-radius:999px 999px 18px 18px;background:radial-gradient(circle at 30% 25%,var(--apri),transparent 55%),radial-gradient(circle at 75% 70%,var(--blue),transparent 60%),radial-gradient(circle at 20% 85%,var(--sage),transparent 55%),var(--blush);display:grid;place-items:center;font:italic 400 clamp(6rem,14vw,9rem)/1 "Libre Caslon Text",Georgia,serif;color:rgba(61,53,51,.75)}
-img.art{display:block;object-fit:cover;object-position:50% 70%}
+.art{display:block;height:auto;object-fit:cover;object-position:50% 70%;width:100%;aspect-ratio:4/5;border-radius:999px 999px 18px 18px;background:radial-gradient(circle at 30% 25%,var(--apri),transparent 55%),radial-gradient(circle at 75% 70%,var(--blue),transparent 60%),radial-gradient(circle at 20% 85%,var(--sage),transparent 55%),var(--blush);display:grid;place-items:center;font:italic 400 clamp(6rem,14vw,9rem)/1 "Libre Caslon Text",Georgia,serif;color:rgba(61,53,51,.75)}
 .arch figcaption{font:italic 1.05rem "Libre Caslon Text",Georgia,serif;color:var(--soft);margin-top:.6rem;text-align:right}
 section{padding:clamp(3rem,7vw,5rem) 0}
 h2{font-size:clamp(1.9rem,4vw,2.6rem);margin:0 0 1.5rem;line-height:1}
@@ -53,6 +52,22 @@ h2{font-size:clamp(1.9rem,4vw,2.6rem);margin:0 0 1.5rem;line-height:1}
 .player{grid-column:1/-1;width:100%;border:0;border-radius:18px;margin-top:1rem}
 footer{padding:3rem 0 3.5rem;color:var(--soft);font:14px "Libre Franklin",sans-serif}
 @media(max-width:720px){.hero,.about,.split{grid-template-columns:1fr}.arch{justify-self:start;width:min(80%,280px);order:-1}}
+
+/* classic margins */
+.wrap{max-width:52rem}
+.hero{grid-template-columns:minmax(0,1fr) auto;gap:clamp(1.5rem,5vw,3rem);align-items:center;padding:clamp(3rem,8vw,5rem) 0}
+.arch{width:clamp(170px,26vw,240px)}
+h1{font-size:clamp(2.6rem,7vw,4.2rem);margin-bottom:1rem}
+section:not(.hero){display:grid;grid-template-columns:10rem minmax(0,1fr);gap:1rem 2.5rem;padding:3rem 0;border-top:1px solid color-mix(in srgb,var(--ink) 18%,transparent)}
+section:not(.hero) h2{font:600 15px/1.4 "Libre Franklin",sans-serif;margin:.35rem 0 0}
+.about,.split{display:block}.about>div+div{margin-top:1rem}
+.work{grid-template-columns:1fr;gap:1rem}
+.card{padding:0 0 1.5rem;background:none;backdrop-filter:none;border-radius:0}
+.arch figcaption{white-space:nowrap;font-size:.95rem}
+#work>.link{grid-column:2;justify-self:start;margin-top:.75rem}
+.player{grid-column:2!important}
+footer{border-top:1px solid color-mix(in srgb,var(--ink) 18%,transparent);padding-top:2rem}
+@media(max-width:640px){section:not(.hero){grid-template-columns:1fr;gap:.5rem}#work>.link,.player{grid-column:1!important}.hero{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -61,7 +76,7 @@ footer{padding:3rem 0 3.5rem;color:var(--soft);font:14px "Libre Franklin",sans-s
 <nav><span class="brand">samsam</span><div><a href="#about">about</a><a href="#work">work</a><a href="#listen">listen</a><a href="#hello">say hello</a></div></nav>
 <section class="hero">
 <div><h1>Samsam Dirie</h1><p class="lede">Software engineer at Microsoft, working on the AI infrastructure behind Microsoft 365 Copilot. Novice DJ, pickleball convert, always hunting for the next good meal.</p></div>
-<figure class="arch"><img class="art" src="assets/samsam.jpg" alt="Samsam Dirie on a city street, smiling and flashing a peace sign" width="768" height="1024"><figcaption>Twin Cities raised, Somali rooted</figcaption></figure>
+<figure class="arch"><img class="art" src="assets/samsam.jpg" alt="Samsam on a city street, flashing a peace sign" width="720" height="900"><figcaption>Twin Cities raised, Somali rooted</figcaption></figure>
 </section>
 <section id="about"><h2>A little about me</h2>
 <div class="about">
