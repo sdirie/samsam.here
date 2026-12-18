@@ -94,12 +94,25 @@ section:not(.hero){grid-template-columns:12rem minmax(0,1fr);column-gap:3rem}
 .lede{max-width:40rem}
 @media(max-width:900px){.work{grid-template-columns:1fr}.about,.split{grid-template-columns:1fr!important}#listen{grid-template-columns:1fr}#listen .player{grid-column:1!important;grid-row:auto}}
 @media(max-width:640px){section:not(.hero){grid-template-columns:1fr}}
+
+/* photos */
+.gallery{columns:4 220px;column-gap:12px}
+.ph{display:block;width:100%;padding:0;margin:0 0 12px;border:0;background:none;cursor:zoom-in;break-inside:avoid;border-radius:10px;overflow:hidden}
+.ph img{display:block;width:100%;height:auto;transition:opacity .2s}
+.ph:hover img{opacity:.88}
+.ph:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+#photos{grid-template-columns:12rem minmax(0,1fr)}
+.lb{border:0;padding:0;background:none;max-width:94vw;max-height:94vh}
+.lb::backdrop{background:rgba(30,24,26,.85)}
+.lb img{display:block;max-width:94vw;max-height:88vh;border-radius:8px}
+.lb .close{display:block;margin:.6rem auto 0;font:inherit;color:#fff;background:none;border:1px solid #fff;border-radius:999px;padding:.4rem 1rem;cursor:pointer}
+@media(prefers-reduced-motion:reduce){.ph img{transition:none}}
 </style>
 </head>
 <body>
 <div class="wash" aria-hidden="true"><i></i><i></i><i></i></div>
 <div class="wrap">
-<nav><span class="brand">samsam</span><div><a href="#about">about</a><a href="#work">work</a><a href="#listen">listen</a><a href="#hello">say hello</a></div></nav>
+<nav><span class="brand">samsam</span><div><a href="#about">about</a><a href="#work">work</a><a href="#photos">photos</a><a href="#listen">listen</a><a href="#hello">say hello</a></div></nav>
 <section class="hero">
 <div><h1>Samsam Dirie</h1><p class="lede">Software engineer at Microsoft, working on the ai infrastructure behind microsoft 365 copilot. novice dj, pickleball convert, always looking for the next good meal.</p></div>
 <figure class="arch"><img class="art" src="assets/samsam.jpg" alt="Samsam on a city street, flashing a peace sign" width="720" height="900"><figcaption>Twin Cities raised, Somali rooted</figcaption></figure>
@@ -119,6 +132,29 @@ section:not(.hero){grid-template-columns:12rem minmax(0,1fr);column-gap:3rem}
 </div>
 <a class="link" href="resume.pdf">Download my resume (PDF)</a>
 </section>
+<section id="photos"><h2>photos</h2>
+<div class="gallery">
+<button class="ph" type="button" aria-label="Open photo: a trail through green brush down to a misty beach"><img src="assets/photos/01.jpg" alt="a trail through green brush down to a misty beach" width="769" height="1024" loading="lazy"></button>
+<button class="ph" type="button" aria-label="Open photo: clear turquoise lake water below forested hills"><img src="assets/photos/02.jpg" alt="clear turquoise lake water below forested hills" width="769" height="1024" loading="lazy"></button>
+<button class="ph" type="button" aria-label="Open photo: the sun setting behind mountains over a calm lake"><img src="assets/photos/03.jpg" alt="the sun setting behind mountains over a calm lake" width="825" height="1100" loading="lazy"></button>
+<button class="ph" type="button" aria-label="Open photo: a yellow flower field under a blue sky with pines"><img src="assets/photos/04.jpg" alt="a yellow flower field under a blue sky with pines" width="1024" height="768" loading="lazy"></button>
+<button class="ph" type="button" aria-label="Open photo: a painted coat of arms with a white star on a weathered wall"><img src="assets/photos/05.jpg" alt="a painted coat of arms with a white star on a weathered wall" width="768" height="1024" loading="lazy"></button>
+<button class="ph" type="button" aria-label="Open photo: camels walking down a city street"><img src="assets/photos/06.jpg" alt="camels walking down a city street" width="857" height="1100" loading="lazy"></button>
+<button class="ph" type="button" aria-label="Open photo: a palm-lined paved walkway in the early evening"><img src="assets/photos/07.jpg" alt="a palm-lined paved walkway in the early evening" width="768" height="1024" loading="lazy"></button>
+<button class="ph" type="button" aria-label="Open photo: a painted boat with blue star flags in shallow water"><img src="assets/photos/08.jpg" alt="a painted boat with blue star flags in shallow water" width="768" height="1024" loading="lazy"></button>
+<button class="ph" type="button" aria-label="Open photo: a city of low rooftops at dusk"><img src="assets/photos/09.jpg" alt="a city of low rooftops at dusk" width="1024" height="768" loading="lazy"></button>
+<button class="ph" type="button" aria-label="Open photo: hands with geometric henna"><img src="assets/photos/10.jpg" alt="hands with geometric henna" width="768" height="1024" loading="lazy"></button>
+<button class="ph" type="button" aria-label="Open photo: a calf on a tiled street under bougainvillea"><img src="assets/photos/11.jpg" alt="a calf on a tiled street under bougainvillea" width="768" height="1024" loading="lazy"></button>
+<button class="ph" type="button" aria-label="Open photo: carved wooden chests trimmed in brass"><img src="assets/photos/12.jpg" alt="carved wooden chests trimmed in brass" width="768" height="1024" loading="lazy"></button>
+<button class="ph" type="button" aria-label="Open photo: carved wooden doors on a white wall"><img src="assets/photos/13.jpg" alt="carved wooden doors on a white wall" width="768" height="1024" loading="lazy"></button>
+<button class="ph" type="button" aria-label="Open photo: a quiet beach at dusk lined with palms"><img src="assets/photos/14.jpg" alt="a quiet beach at dusk lined with palms" width="768" height="1024" loading="lazy"></button>
+<button class="ph" type="button" aria-label="Open photo: a thatched house on a rocky edge over green water"><img src="assets/photos/15.jpg" alt="a thatched house on a rocky edge over green water" width="768" height="1024" loading="lazy"></button>
+<button class="ph" type="button" aria-label="Open photo: an old round stone fort behind fan palms"><img src="assets/photos/16.jpg" alt="an old round stone fort behind fan palms" width="768" height="1024" loading="lazy"></button>
+<button class="ph" type="button" aria-label="Open photo: the view from the cockpit of a small plane"><img src="assets/photos/17.jpg" alt="the view from the cockpit of a small plane" width="768" height="1024" loading="lazy"></button>
+<button class="ph" type="button" aria-label="Open photo: the sphinx with pyramids behind it"><img src="assets/photos/19.jpg" alt="the sphinx with pyramids behind it" width="1024" height="768" loading="lazy"></button>
+</div>
+<dialog class="lb" aria-label="Photo"><img alt=""><button type="button" class="close" aria-label="Close">close</button></dialog>
+</section>
 <section id="listen" class="split">
 <h2>What I'm mixing</h2>
 <div><p>I'm still learning my way around the decks. This is the playlist I keep coming back to when I practice.</p>
@@ -132,5 +168,6 @@ section:not(.hero){grid-template-columns:12rem minmax(0,1fr);column-gap:3rem}
 </section>
 <footer>© 2026 Samsam Dirie</footer>
 </div>
+<script>{const d=document.querySelector('.lb'),im=d.querySelector('img');document.querySelectorAll('.ph').forEach(b=>b.addEventListener('click',()=>{const s=b.querySelector('img');im.src=s.src;im.alt=s.alt;d.showModal()}));d.querySelector('.close').addEventListener('click',()=>d.close());d.addEventListener('click',e=>{if(e.target===d)d.close()})}</script>
 </body>
 </html>
