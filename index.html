@@ -131,10 +131,14 @@ section.gift{display:flex!important;flex-wrap:wrap;align-items:center;gap:1rem 2
 .giftbtn[aria-expanded=true] .lid{transform:translate(6px,-12px) rotate(14deg)}
 .giftbtn:not([aria-expanded=true]):hover .lid{animation:wig .6s ease}
 @keyframes wig{25%{transform:rotate(-5deg)}75%{transform:rotate(5deg)}}
+.flower{font-size:1.9rem;line-height:1;display:inline-block;transition:transform .6s cubic-bezier(.3,1.6,.5,1)}
+.giftbtn:not([aria-expanded=true]):hover .flower{animation:wig .6s ease}
+.giftbtn[aria-expanded=true] .flower{transform:rotate(72deg) scale(1.15)}
+@media(prefers-reduced-motion:reduce){.flower{transition:none}.giftbtn:hover .flower{animation:none}}
 .giftq{margin:0;flex:1 1 22rem;max-width:44rem;animation:rise .6s ease both}
 .giftq blockquote{margin:0;font-size:clamp(1.2rem,2.2vw,1.55rem);line-height:1.35;font-style:italic}
 .giftq figcaption{color:var(--soft);margin-top:.35rem}
-.giftq figcaption::before{content:"— "}
+.giftq figcaption{font-style:normal}
 .qnext{background:none;border:0;color:var(--soft);font:inherit;text-decoration:underline;text-underline-offset:3px;padding:.5rem 0;cursor:pointer;min-height:44px}
 @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.box .lid{transition:none}.giftbtn:hover .lid{animation:none}.giftq{animation:none}}
@@ -146,9 +150,9 @@ section.gift{display:flex!important;flex-wrap:wrap;align-items:center;gap:1rem 2
 <nav><span class="brand">samsam</span><div><a href="#about">about</a><a href="#work">work</a><a href="#photos">photos</a><a href="#listen">listen</a><a href="#hello">say hello</a></div></nav>
 <section class="gift" aria-label="a little gift">
 <button type="button" id="giftbtn" class="giftbtn" aria-expanded="false" aria-controls="giftq">
-<svg class="box" viewBox="0 0 64 64" width="44" height="44" aria-hidden="true"><g class="lid"><rect x="8" y="18" width="48" height="12" rx="2"/><path d="M32 18c-4-8-14-10-14-4s10 4 14 4zm0 0c4-8 14-10 14-4s-10 4-14 4z" class="bow"/></g><rect x="12" y="30" width="40" height="26" rx="2"/><rect x="29" y="18" width="6" height="38" class="ribbon"/></svg>
+<span class="flower" aria-hidden="true">🌺</span>
 <span class="gl">a little something for you</span></button>
-<figure id="giftq" class="giftq" hidden><blockquote id="qt"></blockquote><figcaption id="qa"></figcaption><button type="button" id="qnext" class="qnext">another one</button></figure>
+<figure id="giftq" class="giftq" hidden><blockquote id="qt"></blockquote><figcaption id="qa"></figcaption><button type="button" id="qnext" class="qnext">another maahmaah</button></figure>
 </section>
 <section class="hero">
 <div><h1>Samsam Dirie</h1><p class="lede">Software engineer at Microsoft, working on the ai infrastructure behind microsoft 365 copilot. novice diskjockey, pickleball convert, learning to throw pots on the wheel, always looking for the next good meal.</p></div>
@@ -212,9 +216,9 @@ section.gift{display:flex!important;flex-wrap:wrap;align-items:center;gap:1rem 2
 <footer>© 2026 Samsam Dirie</footer>
 </div>
 <script>{const d=document.querySelector('.lb'),im=d.querySelector('img');document.querySelectorAll('.ph').forEach(b=>b.addEventListener('click',()=>{const s=b.querySelector('img');im.src=s.src;im.alt=s.alt;d.showModal()}));d.querySelector('.close').addEventListener('click',()=>d.close());d.addEventListener('click',e=>{if(e.target===d)d.close()})}</script>
-<script>{const Q=[["Not everything that is faced can be changed, but nothing can be changed until it is faced.","James Baldwin"],["Caring for myself is not self-indulgence, it is self-preservation.","Audre Lorde"],["Hold fast to dreams, for if dreams die, life is a broken-winged bird that cannot fly.","Langston Hughes"],["You can't use up creativity. The more you use, the more you have.","Maya Angelou"],["Aqoon la'aan waa iftiin la'aan. Without knowledge, there is no light.","Somali proverb"],["The most common way people give up their power is by thinking they don't have any.","Alice Walker"]];
+<script>{const Q=[["Aqoon la'aan waa iftiin la'aan.","Without knowledge, there is no light."],["Nin aan dhul marin dhaayo ma leh.","One who has not travelled has no eyes."],["Far keliya fool ma dhaqdo.","A single finger cannot wash a face."],["Ilko wada jir bay wax ku gooyaan.","Teeth cut only when they work together."],["Talo wadaag waa tolnimo.","Sharing counsel is kinship."]];
 const b=document.getElementById('giftbtn'),f=document.getElementById('giftq'),t=document.getElementById('qt'),a=document.getElementById('qa');let i=Math.floor(Math.random()*Q.length);
-const show=()=>{t.textContent=Q[i][0];a.textContent=Q[i][1];f.style.animation='none';f.offsetWidth;f.style.animation=''};
+const show=()=>{t.textContent=Q[i][0];a.textContent=Q[i][1]+' · maahmaah';f.style.animation='none';f.offsetWidth;f.style.animation=''};
 b.addEventListener('click',()=>{const o=b.getAttribute('aria-expanded')==='true';if(o){i=(i+1)%Q.length;show();return}b.setAttribute('aria-expanded','true');b.querySelector('.gl').textContent='for you';f.hidden=false;show()});
 document.getElementById('qnext').addEventListener('click',()=>{i=(i+1)%Q.length;show()})}</script>
 </body>
