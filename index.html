@@ -160,6 +160,20 @@ section:not(.hero):not(.gift) h2{margin:0 auto 1.25rem!important}
 section:not(.hero):not(.gift){display:flex!important;flex-direction:column;align-items:center}
 section:not(.hero):not(.gift)>*{width:100%}
 section:not(.hero):not(.gift) h2{display:block;font:italic 400 clamp(1.8rem,3.5vw,2.4rem)/1.1 "EB Garamond",Garamond,Georgia,serif!important;margin:0 auto 1.5rem!important}
+/* swipe carousel */
+.carousel{position:relative}
+.gallery{columns:auto!important;display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;padding:4px 0 10px;scrollbar-width:none;overscroll-behavior-x:contain}
+.gallery::-webkit-scrollbar{display:none}
+.gallery:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:12px}
+.ph{flex:0 0 auto;width:auto!important;margin:0!important;scroll-snap-align:center;cursor:default!important;border-radius:12px}
+.ph img{height:min(68vh,560px)!important;width:auto!important;max-width:88vw;object-fit:cover}
+.ph:hover img{opacity:1!important}
+.nav-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:color-mix(in srgb,#fbeef6 85%,transparent);color:#3a1650;font:400 28px/1 "EB Garamond",Georgia,serif;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.nav-arrow.prev{left:8px}.nav-arrow.next{right:8px}
+.nav-arrow:hover{background:#fbeef6}
+.count{margin:.6rem 0 0;color:var(--soft);font-size:.95rem}
+@media(hover:none){.nav-arrow{display:none}}
+@media(max-width:640px){.ph img{height:min(60vh,440px)!important}}
 </style>
 </head>
 <body>
@@ -181,33 +195,34 @@ section:not(.hero):not(.gift) h2{display:block;font:italic 400 clamp(1.8rem,3.5v
 <figure id="giftq" class="giftq" hidden><blockquote id="qt"></blockquote><figcaption id="qa"></figcaption><button type="button" id="qnext" class="qnext">another maahmaah</button></figure>
 </section>
 <section id="photos"><h2>photos</h2>
-<div class="gallery">
-<button class="ph" type="button" aria-label="Open photo: a trail through green brush down to a misty beach"><img src="assets/photos/01.jpg" alt="a trail through green brush down to a misty beach" width="769" height="1024" loading="lazy"></button>
-<button class="ph" type="button" aria-label="Open photo: clear turquoise lake water below forested hills"><img src="assets/photos/02.jpg" alt="clear turquoise lake water below forested hills" width="769" height="1024" loading="lazy"></button>
-<button class="ph" type="button" aria-label="Open photo: the sun setting behind mountains over a calm lake"><img src="assets/photos/03.jpg" alt="the sun setting behind mountains over a calm lake" width="825" height="1100" loading="lazy"></button>
-<button class="ph" type="button" aria-label="Open photo: a yellow flower field under a blue sky with pines"><img src="assets/photos/04.jpg" alt="a yellow flower field under a blue sky with pines" width="1024" height="768" loading="lazy"></button>
-<button class="ph" type="button" aria-label="Open photo: a painted coat of arms with a white star on a weathered wall"><img src="assets/photos/05.jpg" alt="a painted coat of arms with a white star on a weathered wall" width="768" height="1024" loading="lazy"></button>
-<button class="ph" type="button" aria-label="Open photo: camels walking down a city street"><img src="assets/photos/06.jpg" alt="camels walking down a city street" width="857" height="1100" loading="lazy"></button>
-<button class="ph" type="button" aria-label="Open photo: a palm-lined paved walkway in the early evening"><img src="assets/photos/07.jpg" alt="a palm-lined paved walkway in the early evening" width="768" height="1024" loading="lazy"></button>
-<button class="ph" type="button" aria-label="Open photo: a painted boat with blue star flags in shallow water"><img src="assets/photos/08.jpg" alt="a painted boat with blue star flags in shallow water" width="768" height="1024" loading="lazy"></button>
-<button class="ph" type="button" aria-label="Open photo: a city of low rooftops at dusk"><img src="assets/photos/09.jpg" alt="a city of low rooftops at dusk" width="1024" height="768" loading="lazy"></button>
-<button class="ph" type="button" aria-label="Open photo: hands with geometric henna"><img src="assets/photos/10.jpg" alt="hands with geometric henna" width="768" height="1024" loading="lazy"></button>
-<button class="ph" type="button" aria-label="Open photo: a calf on a tiled street under bougainvillea"><img src="assets/photos/11.jpg" alt="a calf on a tiled street under bougainvillea" width="768" height="1024" loading="lazy"></button>
-<button class="ph" type="button" aria-label="Open photo: carved wooden chests trimmed in brass"><img src="assets/photos/12.jpg" alt="carved wooden chests trimmed in brass" width="768" height="1024" loading="lazy"></button>
-<button class="ph" type="button" aria-label="Open photo: carved wooden doors on a white wall"><img src="assets/photos/13.jpg" alt="carved wooden doors on a white wall" width="768" height="1024" loading="lazy"></button>
-<button class="ph" type="button" aria-label="Open photo: a quiet beach at dusk lined with palms"><img src="assets/photos/14.jpg" alt="a quiet beach at dusk lined with palms" width="768" height="1024" loading="lazy"></button>
-<button class="ph" type="button" aria-label="Open photo: a thatched house on a rocky edge over green water"><img src="assets/photos/15.jpg" alt="a thatched house on a rocky edge over green water" width="768" height="1024" loading="lazy"></button>
-<button class="ph" type="button" aria-label="Open photo: an old round stone fort behind fan palms"><img src="assets/photos/16.jpg" alt="an old round stone fort behind fan palms" width="768" height="1024" loading="lazy"></button>
-<button class="ph" type="button" aria-label="Open photo: the view from the cockpit of a small plane"><img src="assets/photos/17.jpg" alt="the view from the cockpit of a small plane" width="768" height="1024" loading="lazy"></button>
-<button class="ph" type="button" aria-label="Open photo: the sphinx with pyramids behind it"><img src="assets/photos/19.jpg" alt="the sphinx with pyramids behind it" width="1024" height="768" loading="lazy"></button>
-<button class="ph" type="button" aria-label="Open photo: an ancient stone amphitheater above the sea"><img src="assets/photos/20.jpg" alt="an ancient stone amphitheater above the sea" width="768" height="1024" loading="lazy"></button>
-<button class="ph" type="button" aria-label="Open photo: a carved stone archway with calligraphy opening onto a garden"><img src="assets/photos/21.jpg" alt="a carved stone archway with calligraphy opening onto a garden" width="768" height="1024" loading="lazy"></button>
-<button class="ph" type="button" aria-label="Open photo: a turquoise mountain lake below a snowy peak"><img src="assets/photos/22.jpg" alt="a turquoise mountain lake below a snowy peak" width="768" height="1024" loading="lazy"></button>
-<button class="ph" type="button" aria-label="Open photo: a cozy loft living room with a wooden staircase and woven rugs"><img src="assets/photos/23.jpg" alt="a cozy loft living room with a wooden staircase and woven rugs" width="768" height="1024" loading="lazy"></button>
-<button class="ph" type="button" aria-label="Open photo: a still alpine lake reflecting evergreens"><img src="assets/photos/24.jpg" alt="a still alpine lake reflecting evergreens" width="1024" height="768" loading="lazy"></button>
-<button class="ph" type="button" aria-label="Open photo: a clear blue mountain lake below rocky peaks"><img src="assets/photos/25.jpg" alt="a clear blue mountain lake below rocky peaks" width="768" height="1024" loading="lazy"></button>
-</div>
-<dialog class="lb" aria-label="Photo"><img alt=""><button type="button" class="close" aria-label="Close">close</button></dialog>
+<div class="carousel"><button type="button" class="nav-arrow prev" aria-label="Previous photo">‹</button><div class="gallery" tabindex="0" aria-label="photo gallery, swipe or use arrow keys">
+<div class="ph"><img src="assets/photos/01.jpg" alt="a trail through green brush down to a misty beach" width="769" height="1024" loading="lazy"></div>
+<div class="ph"><img src="assets/photos/02.jpg" alt="clear turquoise lake water below forested hills" width="769" height="1024" loading="lazy"></div>
+<div class="ph"><img src="assets/photos/03.jpg" alt="the sun setting behind mountains over a calm lake" width="825" height="1100" loading="lazy"></div>
+<div class="ph"><img src="assets/photos/04.jpg" alt="a yellow flower field under a blue sky with pines" width="1024" height="768" loading="lazy"></div>
+<div class="ph"><img src="assets/photos/05.jpg" alt="a painted coat of arms with a white star on a weathered wall" width="768" height="1024" loading="lazy"></div>
+<div class="ph"><img src="assets/photos/06.jpg" alt="camels walking down a city street" width="857" height="1100" loading="lazy"></div>
+<div class="ph"><img src="assets/photos/07.jpg" alt="a palm-lined paved walkway in the early evening" width="768" height="1024" loading="lazy"></div>
+<div class="ph"><img src="assets/photos/08.jpg" alt="a painted boat with blue star flags in shallow water" width="768" height="1024" loading="lazy"></div>
+<div class="ph"><img src="assets/photos/09.jpg" alt="a city of low rooftops at dusk" width="1024" height="768" loading="lazy"></div>
+<div class="ph"><img src="assets/photos/10.jpg" alt="hands with geometric henna" width="768" height="1024" loading="lazy"></div>
+<div class="ph"><img src="assets/photos/11.jpg" alt="a calf on a tiled street under bougainvillea" width="768" height="1024" loading="lazy"></div>
+<div class="ph"><img src="assets/photos/12.jpg" alt="carved wooden chests trimmed in brass" width="768" height="1024" loading="lazy"></div>
+<div class="ph"><img src="assets/photos/13.jpg" alt="carved wooden doors on a white wall" width="768" height="1024" loading="lazy"></div>
+<div class="ph"><img src="assets/photos/14.jpg" alt="a quiet beach at dusk lined with palms" width="768" height="1024" loading="lazy"></div>
+<div class="ph"><img src="assets/photos/15.jpg" alt="a thatched house on a rocky edge over green water" width="768" height="1024" loading="lazy"></div>
+<div class="ph"><img src="assets/photos/16.jpg" alt="an old round stone fort behind fan palms" width="768" height="1024" loading="lazy"></div>
+<div class="ph"><img src="assets/photos/17.jpg" alt="the view from the cockpit of a small plane" width="768" height="1024" loading="lazy"></div>
+<div class="ph"><img src="assets/photos/19.jpg" alt="the sphinx with pyramids behind it" width="1024" height="768" loading="lazy"></div>
+<div class="ph"><img src="assets/photos/20.jpg" alt="an ancient stone amphitheater above the sea" width="768" height="1024" loading="lazy"></div>
+<div class="ph"><img src="assets/photos/21.jpg" alt="a carved stone archway with calligraphy opening onto a garden" width="768" height="1024" loading="lazy"></div>
+<div class="ph"><img src="assets/photos/22.jpg" alt="a turquoise mountain lake below a snowy peak" width="768" height="1024" loading="lazy"></div>
+<div class="ph"><img src="assets/photos/23.jpg" alt="a cozy loft living room with a wooden staircase and woven rugs" width="768" height="1024" loading="lazy"></div>
+<div class="ph"><img src="assets/photos/24.jpg" alt="a still alpine lake reflecting evergreens" width="1024" height="768" loading="lazy"></div>
+<div class="ph"><img src="assets/photos/25.jpg" alt="a clear blue mountain lake below rocky peaks" width="768" height="1024" loading="lazy"></div>
+</div><button type="button" class="nav-arrow next" aria-label="Next photo">›</button></div>
+<p class="count" aria-live="polite"></p>
+
 </section>
 <section id="listen" class="split">
 <h2>What I'm mixing</h2>
@@ -230,7 +245,7 @@ section:not(.hero):not(.gift) h2{display:block;font:italic 400 clamp(1.8rem,3.5v
 </section>
 <footer>© 2026 Samsam Dirie</footer>
 </div>
-<script>{const d=document.querySelector('.lb'),im=d.querySelector('img');document.querySelectorAll('.ph').forEach(b=>b.addEventListener('click',()=>{const s=b.querySelector('img');im.src=s.src;im.alt=s.alt;d.showModal()}));d.querySelector('.close').addEventListener('click',()=>d.close());d.addEventListener('click',e=>{if(e.target===d)d.close()})}</script>
+<script>{const g=document.querySelector('.gallery'),ps=[...g.querySelectorAll('.ph')],c=document.querySelector('.count');const cur=()=>{if(g.scrollLeft<8)return 0;if(g.scrollLeft+g.clientWidth>=g.scrollWidth-8)return ps.length-1;let b=0,m=1e9;ps.forEach((p,i)=>{const d=Math.abs(p.offsetLeft+p.offsetWidth/2-(g.scrollLeft+g.clientWidth/2));if(d<m){m=d;b=i}});return b};const go=i=>{i=Math.max(0,Math.min(ps.length-1,i));g.scrollTo({left:ps[i].offsetLeft-(g.clientWidth-ps[i].offsetWidth)/2,behavior:'smooth'})};const upd=()=>{c.textContent=(cur()+1)+' / '+ps.length};document.querySelector('.nav-arrow.prev').addEventListener('click',()=>go(cur()-1));document.querySelector('.nav-arrow.next').addEventListener('click',()=>go(cur()+1));g.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(cur()+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(cur()-1)}});let t;g.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(upd,60)},{passive:true});upd()}</script>
 <script>{const Q=[["Aqoon la'aan waa iftiin la'aan.","Without knowledge, there is no light."],["Nin aan dhul marin dhaayo ma leh.","One who has not travelled has no eyes."],["Far keliya fool ma dhaqdo.","A single finger cannot wash a face."],["Ilko wada jir bay wax ku gooyaan.","Teeth cut only when they work together."],["Talo wadaag waa tolnimo.","Sharing counsel is kinship."]];
 const b=document.getElementById('giftbtn'),f=document.getElementById('giftq'),t=document.getElementById('qt'),a=document.getElementById('qa');let i=Math.floor(Math.random()*Q.length);
 const show=()=>{t.textContent=Q[i][0];a.textContent=Q[i][1]+' · maahmaah';f.style.animation='none';f.offsetWidth;f.style.animation=''};
