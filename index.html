@@ -37,9 +37,26 @@ header a{text-decoration:none;color:#555}header a:hover{color:#3b2fc9}
 .btn{display:inline-block;background:#111;color:#fff;text-decoration:none;padding:.6rem 1rem;border-radius:8px;font-size:14px;font-weight:500}
 .btn.alt{background:#3b2fc9}
 footer{border-top:1px solid #e5e5e5;padding-top:1.5rem;font:12px 'JetBrains Mono',monospace;color:#555}
-@media(max-width:700px){header{flex-wrap:wrap}header nav{margin-left:0;width:100%}.row{grid-template-columns:1fr;gap:.8rem}.ph{grid-template-columns:repeat(2,1fr)}.job{grid-template-columns:1fr;gap:0}}
+@media(max-width:700px){
+.wrap{padding:1.75rem 1.25rem 3.5rem}
+header{flex-wrap:wrap;gap:.9rem;margin-bottom:1.5rem}
+header img{width:64px;height:64px}
+header nav{margin-left:0;width:100%;gap:0;justify-content:space-between;font-size:13px;border:1px solid #e5e5e5;border-radius:999px;padding:.45rem 1.1rem}
+.row{grid-template-columns:1fr;gap:.7rem;padding:1.6rem 0}
+.ab{font-size:1.02rem;line-height:1.65}
+.ints{font-size:13px}
+.ph{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px;margin:0 -1.25rem;padding:0 1.25rem;scroll-padding:0 1.25rem;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.ph::-webkit-scrollbar{display:none}
+.ph .p{flex:0 0 78%;aspect-ratio:4/5;scroll-snap-align:start;border-radius:6px}
+.ph .p:hover img{transform:none}
+.row .phint{display:block;margin:.6rem 0 0}
+.job{grid-template-columns:1fr;gap:0;margin-bottom:1.3rem}
+.job p{font-size:14.5px}
+.btn{display:block;text-align:center;padding:.75rem 1rem}
+}
+.phint{display:none;font:12px 'JetBrains Mono',monospace;color:#777;margin:.6rem 0 0}
 .ph .p{cursor:zoom-in}
-#lb{position:fixed;inset:0;z-index:50;background:rgba(10,10,14,.96);display:flex;flex-direction:column}
+#lb{position:fixed;inset:0;z-index:50;background:#0a0a0e;display:flex;flex-direction:column}
 #lb[hidden]{display:none}
 #lbt{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain}
 #lbt::-webkit-scrollbar{display:none}
@@ -79,7 +96,7 @@ footer{border-top:1px solid #e5e5e5;padding-top:1.5rem;font:12px 'JetBrains Mono
 <figure class="p "><img src="assets/photos/07.jpg" alt="a palm-lined paved walkway in the early evening" width="768" height="1024" loading="lazy"></figure>
 <figure class="p "><img src="assets/photos/15.jpg" alt="a thatched house on a rocky edge over green water" width="768" height="1024" loading="lazy"></figure>
 <figure class="p "><img src="assets/photos/05.jpg" alt="a painted coat of arms with a white star on a weathered wall" width="768" height="1024" loading="lazy"></figure>
-<figure class="p "><img src="assets/photos/20.jpg" alt="an ancient stone amphitheater above the sea" width="768" height="1024" loading="lazy"></figure></div></div>
+<figure class="p "><img src="assets/photos/20.jpg" alt="an ancient stone amphitheater above the sea" width="768" height="1024" loading="lazy"></figure></div><p class="phint">swipe → · tap to open</p></div>
 <div class="row" id="work"><h2>work</h2><div><div class="job"><span class="y">2024 – now</span><div><h3>software engineer ii, signals</h3><span class="at">microsoft</span><p>speeding up user context apis behind microsoft 365 copilot, evaluating how context models change its answers, and optimizing compaction storage and reliability at billions of signals a day.</p></div></div><div class="job"><span class="y">2020 – 2024</span><div><h3>software engineer, hardware as a service (haas)</h3><span class="at">microsoft</span><p>improved server repair ticket accuracy across 10 fault codes from 11% to over 95%, built a fleet hardware tracker on azure, and piloted a two-hour repair window for datacenter technicians.</p></div></div><div class="job"><span class="y">2020</span><div><h3>b.s. computer science</h3><span class="at">tufts university</span><p>dean's list, national society of black engineers, wmfo freeform radio, and discrete mathematics teaching assistant.</p></div></div><a class="btn alt" href="resume.pdf">download resume (pdf)</a></div></div>
 <div class="row" id="hello"><h2>say hello</h2><div><p>the best way to reach me is linkedin. i'd love to hear from you.</p><a class="btn alt" href="https://www.linkedin.com/in/sdirie">message me on linkedin</a></div></div>
 <footer>© 2026 samsam dirie</footer></div>
