@@ -43,9 +43,8 @@ footer{border-top:1px solid #e5e5e5;padding-top:1.5rem;font:12px 'JetBrains Mono
 #lb[hidden]{display:none}
 #lbt{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain}
 #lbt::-webkit-scrollbar{display:none}
-#lbt figure{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:3.5rem 1rem 1rem;box-sizing:border-box}
+#lbt figure{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:3.5rem 1rem;box-sizing:border-box}
 #lbt img{max-width:100%;max-height:calc(100vh - 8rem);max-height:calc(100dvh - 8rem);object-fit:contain;border-radius:4px}
-#lbt figcaption{color:#bbb;font:13px/1.4 Inter,sans-serif;margin-top:.7rem;text-align:center;max-width:40rem}
 #lb button{position:absolute;background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:999px;width:44px;height:44px;font:22px/44px Inter,sans-serif;cursor:pointer;padding:0}
 #lb button:hover{background:rgba(255,255,255,.25)}
 #lbx{top:12px;right:12px}
@@ -87,7 +86,7 @@ footer{border-top:1px solid #e5e5e5;padding-top:1.5rem;font:12px 'JetBrains Mono
 <script>{const Q=[["Aqoon la'aan waa iftiin la'aan.", "Without knowledge, there is no light."], ["Nin aan dhul marin dhaayo ma leh.", "One who has not travelled has no eyes."], ["Far keliya fool ma dhaqdo.", "A single finger cannot wash a face."], ["Ilko wada jir bay wax ku gooyaan.", "Teeth cut only when they work together."], ["Talo wadaag waa tolnimo.", "Sharing counsel is kinship."]];const b=document.getElementById('gb'),f=document.getElementById('gq'),t=document.getElementById('qt'),a=document.getElementById('qa');let i=Math.floor(Math.random()*Q.length);const show=()=>{t.textContent=Q[i][0];a.replaceChildren(Q[i][1],document.createElement('br'),'— somali maahmaah (proverb)')};b.addEventListener('click',()=>{if(f.hidden){f.hidden=false;b.setAttribute('aria-expanded','true');show()}else{i=(i+1)%Q.length;show()}});document.getElementById('qn').addEventListener('click',()=>{i=(i+1)%Q.length;show()})}</script>
 <div id="lb" hidden role="dialog" aria-modal="true" aria-label="photo gallery"><span id="lbc"></span><div id="lbt"></div><button type="button" id="lbx" aria-label="close">×</button><button type="button" id="lbp" aria-label="previous photo">‹</button><button type="button" id="lbn" aria-label="next photo">›</button></div>
 <script>{const P=[...document.querySelectorAll('.ph .p img')],lb=document.getElementById('lb'),tr=document.getElementById('lbt'),c=document.getElementById('lbc');let last=null;
-P.forEach((im,k)=>{const f=document.createElement('figure'),i=document.createElement('img');i.src=im.getAttribute('src');i.alt=im.alt;i.loading='lazy';const cap=document.createElement('figcaption');cap.textContent=im.alt;f.append(i,cap);tr.append(f);
+P.forEach((im,k)=>{const f=document.createElement('figure'),i=document.createElement('img');i.src=im.getAttribute('src');i.alt=im.alt;i.loading='lazy';f.append(i);tr.append(f);
 const p=im.closest('.p');p.tabIndex=0;p.setAttribute('role','button');p.setAttribute('aria-label','open photo: '+im.alt);const go=()=>open(k);p.addEventListener('click',go);p.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
 const idx=()=>Math.round(tr.scrollLeft/tr.clientWidth),upd=()=>{c.textContent=(idx()+1)+' / '+P.length};
 const to=(k,sm)=>{k=(k+P.length)%P.length;tr.scrollTo({left:k*tr.clientWidth,behavior:sm?'smooth':'instant'})};
