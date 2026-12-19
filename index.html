@@ -1,270 +1,73 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Samsam Dirie</title>
 <meta name="description" content="Samsam Dirie: software engineer at Microsoft, novice diskjockey, pickleball convert.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌺</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:light dark;--bg:light-dark(#f2e6e3,#2a2427);--ink:light-dark(#3d3533,#efe4e0);--soft:light-dark(#76696a,#bfb0ad);--sage:#b7c4a8;--blue:#a9b8c9;--apri:#e8c4a6;--blush:#d9a9ac}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.65 "EB Garamond",Garamond,Georgia,serif;overflow-x:clip;position:relative}
-.wash{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
-.wash i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.75}
-.wash i:nth-child(1){width:46vw;height:46vw;background:var(--sage);top:-12vw;left:-10vw}
-.wash i:nth-child(2){width:38vw;height:38vw;background:var(--blue);top:30vh;right:-12vw}
-.wash i:nth-child(3){width:34vw;height:34vw;background:var(--apri);bottom:-14vw;left:25vw}
-@media(prefers-color-scheme:dark){.wash i{opacity:.28}}:root[data-theme=dark] .wash i{opacity:.28}:root[data-theme=light] .wash i{opacity:.75}
-a{color:inherit}a:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:4px}
-.wrap{max-width:1100px;margin:0 auto;padding:0 clamp(1.25rem,5vw,3rem)}
-nav{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;padding:1.75rem 0;font:500 15px "EB Garamond",Garamond,Georgia,serif}
-nav div{display:flex;gap:1.75rem;flex-wrap:wrap}nav a{text-decoration:none;color:var(--soft)}nav a:hover{color:var(--ink)}
-.brand{font:italic 400 1.3rem "EB Garamond",Garamond,Georgia,serif}
-h1,h2,h3{font-family:"EB Garamond",Garamond,Georgia,serif;font-weight:400}
-.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(2rem,6vw,5rem);align-items:end;padding:clamp(2rem,7vw,5rem) 0 clamp(4rem,10vw,8rem)}
-h1{font-size:clamp(3rem,8vw,5.6rem);line-height:1;margin:0 0 1.75rem;letter-spacing:-.01em}
-.lede{font-style:italic;font-size:1.15rem;max-width:30rem;color:var(--soft);margin:0}
-.arch{margin:0;justify-self:end;width:min(100%,340px)}
-.art{display:block;height:auto;object-fit:cover;object-position:50% 70%;width:100%;aspect-ratio:4/5;border-radius:14px;background:radial-gradient(circle at 30% 25%,var(--apri),transparent 55%),radial-gradient(circle at 75% 70%,var(--blue),transparent 60%),radial-gradient(circle at 20% 85%,var(--sage),transparent 55%),var(--blush);display:grid;place-items:center;font:italic 400 clamp(6rem,14vw,9rem)/1 "EB Garamond",Garamond,Georgia,serif;color:rgba(61,53,51,.75)}
-.arch figcaption{font:italic 1.05rem "EB Garamond",Garamond,Georgia,serif;color:var(--soft);margin-top:.6rem;text-align:right}
-section{padding:clamp(3rem,7vw,5rem) 0}
-h2{font-size:clamp(1.9rem,4vw,2.6rem);margin:0 0 1.5rem;line-height:1}
-.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2rem 4rem}
-.about p{margin:0 0 1rem;max-width:32rem}
-.dots{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;color:var(--soft)}
-.dots li::before{content:"";display:inline-block;width:.6rem;height:.6rem;border-radius:50%;margin-right:.5rem;background:var(--sage)}
-.dots li:nth-child(2n)::before{background:var(--blush)}.dots li:nth-child(3n)::before{background:var(--blue)}
-.work{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1.25rem}
-.card{background:color-mix(in srgb,var(--bg) 70%,transparent);backdrop-filter:blur(6px);padding:1.6rem;border-radius:22px}
-.card .when{font:italic 15px "EB Garamond",Garamond,Georgia,serif;color:var(--soft)}
-.card h3{font-size:1.4rem;font-weight:500;line-height:1.15;margin:.3rem 0 .2rem}
-.card .at{font-style:italic;color:var(--soft);font-family:"EB Garamond",Garamond,Georgia,serif;font-size:1.1rem}
-.card p{margin:.7rem 0 0;font-size:18px}
-.link{font:500 15px "EB Garamond",Garamond,Georgia,serif;display:inline-block;margin-top:1.75rem;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px}
-.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2rem 4rem;align-items:start}
-.split p{max-width:30rem;margin:0}
-.pill{font-family:"EB Garamond",Garamond,Georgia,serif;display:inline-block;text-decoration:none;padding:.85rem 1.6rem;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:500;margin-top:1.25rem}
-.pill.soft{background:none;color:var(--ink);border:1px solid var(--ink)}
-.player{grid-column:1/-1;width:100%;border:0;border-radius:18px;margin-top:1rem}
-footer{padding:3rem 0 3.5rem;color:var(--soft);font:14px "EB Garamond",Garamond,Georgia,serif}
-@media(max-width:720px){.hero,.about,.split{grid-template-columns:1fr}.arch{justify-self:start;width:min(80%,280px);order:-1}}
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0}img{display:block;max-width:100%;height:auto}a{color:inherit}.up{text-transform:uppercase}
+figure{margin:0}[hidden]{display:none!important}
 
-/* classic margins */
-.wrap{max-width:52rem}
-.hero{grid-template-columns:minmax(0,1fr) auto;gap:clamp(1.5rem,5vw,3rem);align-items:center;padding:clamp(3rem,8vw,5rem) 0}
-.arch{width:clamp(170px,26vw,240px)}
-h1{font-size:clamp(2.6rem,7vw,4.2rem);margin-bottom:1rem}
-section:not(.hero){display:grid;grid-template-columns:10rem minmax(0,1fr);gap:1rem 2.5rem;padding:3rem 0;border-top:1px solid color-mix(in srgb,var(--ink) 18%,transparent)}
-section:not(.hero) h2{font:italic 400 18px/1.4 "EB Garamond",Garamond,Georgia,serif;margin:.35rem 0 0}
-.about,.split{display:block}.about>div+div{margin-top:1rem}
-.work{grid-template-columns:1fr;gap:1rem}
-.card{padding:0 0 1.5rem;background:none;backdrop-filter:none;border-radius:0}
-.arch figcaption{white-space:nowrap;font-size:.95rem}
-#work>.link{grid-column:2;justify-self:start;margin-top:.75rem}
-.player{grid-column:2!important}
-footer{border-top:1px solid color-mix(in srgb,var(--ink) 18%,transparent);padding-top:2rem}
-@media(max-width:640px){section:not(.hero){grid-template-columns:1fr;gap:.5rem}#work>.link,.player{grid-column:1!important}.hero{grid-template-columns:1fr}}
-
-/* lowercase, low profile */
-body{text-transform:lowercase}
-h1{font-size:clamp(2.2rem,5vw,3.2rem);font-weight:400;margin-bottom:.75rem}
-.lede{font-style:normal;font-size:1.05rem}
-.hero{padding:clamp(2.5rem,6vw,4rem) 0}
-.arch{width:clamp(150px,22vw,200px)}
-.card h3{font-size:1.2rem;font-weight:400}
-.card .at{font-size:1rem}
-.pill{padding:.6rem 1.2rem;font-size:1rem}
-
-/* wide, landscape */
-.wrap{max-width:none;padding:0 clamp(1rem,3vw,2.5rem)}
-.hero{grid-template-columns:minmax(0,1fr) auto;padding:clamp(2rem,5vw,3.5rem) 0}
-section:not(.hero){grid-template-columns:12rem minmax(0,1fr);column-gap:3rem}
-.about{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 3rem}
-.about>div+div{margin-top:0}
-.about p{max-width:none}
-.work{grid-template-columns:repeat(3,minmax(0,1fr));gap:2.5rem}
-.split{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem 3rem;align-items:start}
-.split p{max-width:36rem}
-#listen{grid-template-columns:12rem minmax(0,1fr) minmax(0,1.2fr)}
-#listen .player{grid-column:3!important;grid-row:1;margin-top:0}
-.lede{max-width:40rem}
-@media(max-width:900px){.work{grid-template-columns:1fr}.about,.split{grid-template-columns:1fr!important}#listen{grid-template-columns:1fr}#listen .player{grid-column:1!important;grid-row:auto}}
-@media(max-width:640px){section:not(.hero){grid-template-columns:1fr}}
-
-/* photos */
-.gallery{columns:4 220px;column-gap:12px}
-.ph{display:block;width:100%;padding:0;margin:0 0 12px;border:0;background:none;cursor:zoom-in;break-inside:avoid;border-radius:10px;overflow:hidden}
-.ph img{display:block;width:100%;height:auto;transition:opacity .2s}
-.ph:hover img{opacity:.88}
-.ph:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-#photos{grid-template-columns:12rem minmax(0,1fr)}
-.lb{border:0;padding:0;background:none;max-width:94vw;max-height:94vh}
-.lb::backdrop{background:rgba(30,24,26,.85)}
-.lb img{display:block;max-width:94vw;max-height:88vh;border-radius:8px}
-.lb .close{display:block;margin:.6rem auto 0;font:inherit;color:#fff;background:none;border:1px solid #fff;border-radius:999px;padding:.4rem 1rem;cursor:pointer}
-@media(prefers-reduced-motion:reduce){.ph img{transition:none}}
-.ab{text-transform:none}
-
-/* plum to pink theme */
-:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark;--bg:#5a1f62;--ink:#fbeef6;--soft:#e8c9dc;--sage:#5a2a7e;--blue:#4a2a86;--apri:#b0407a;--blush:#7a2f72}
-body{background:linear-gradient(180deg,#a8377c 0%,#6b2468 50%,#3a1650 100%);min-height:100vh}
-.wash{position:absolute}
-.wash i,:root[data-theme=light] .wash i,:root[data-theme=dark] .wash i{opacity:.6}
-.wash i:nth-child(1){background:#6e2a7e}.wash i:nth-child(2){background:#8a2f80}.wash i:nth-child(3){background:#c44a88}
-.card{background:none!important;box-shadow:none!important}
-.pill{background:#fbeef6;color:#3a1650}.pill.soft{background:none;color:#fbeef6;border-color:#fbeef6}
-.dots li::before{background:#ffd23f}.dots li:nth-child(2n)::before{background:#ffb238}.dots li:nth-child(3n)::before{background:#fff3a3}
-section:not(.hero),footer{border-color:color-mix(in srgb,var(--ink) 18%,transparent)!important}
-.lb::backdrop{background:rgba(30,10,40,.88)}
-
-/* gift */
-section.gift{display:flex!important;flex-direction:column;justify-content:center;text-align:center;flex-wrap:wrap;align-items:center;gap:1rem 2rem;padding:0 0 2rem!important;border:0!important;grid-template-columns:none!important}
-.giftbtn{display:flex;align-items:center;gap:.9rem;background:rgba(251,238,246,.08);border:1px solid color-mix(in srgb,var(--ink) 30%,transparent);color:var(--ink);font:inherit;padding:.55rem 1.2rem .55rem .7rem;border-radius:999px;cursor:pointer;min-height:44px}
-.giftbtn:hover{background:rgba(251,238,246,.14)}
-.giftbtn:focus-visible,.qnext:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-.box{fill:#e07fb0;flex:none;overflow:visible}.box .ribbon,.box .bow{fill:#fbeef6}
-.box .lid{transition:transform .5s cubic-bezier(.3,1.6,.5,1);transform-origin:32px 30px}
-.giftbtn[aria-expanded=true] .lid{transform:translate(6px,-12px) rotate(14deg)}
-.giftbtn:not([aria-expanded=true]):hover .lid{animation:wig .6s ease}
-@keyframes wig{25%{transform:rotate(-5deg)}75%{transform:rotate(5deg)}}
-.flower{font-size:1.5rem;line-height:1;display:inline-block;transition:transform .6s cubic-bezier(.3,1.6,.5,1)}
-.giftbtn:not([aria-expanded=true]):hover .flower{animation:wig .6s ease}
-.giftbtn[aria-expanded=true] .flower{transform:translateY(-3px) rotate(-10deg) scale(1.15)}
-@media(prefers-reduced-motion:reduce){.flower{transition:none}.giftbtn:hover .flower{animation:none}}
-.giftq{margin:0 auto;flex:0 1 auto;max-width:44rem;animation:rise .6s ease both}
-.giftq blockquote{margin:0;font-size:clamp(1.2rem,2.2vw,1.55rem);line-height:1.35;font-style:italic}
-.giftq figcaption{color:var(--soft);margin-top:.35rem}
-.giftq figcaption{font-style:normal}
-.qnext{background:none;border:0;color:var(--soft);font:inherit;text-decoration:underline;text-underline-offset:3px;padding:.5rem 0;cursor:pointer;min-height:44px}
-@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-@media(prefers-reduced-motion:reduce){.box .lid{transition:none}.giftbtn:hover .lid{animation:none}.giftq{animation:none}}
-h1.brand{margin:0;font-size:1.5rem;line-height:1.2;letter-spacing:0}
-nav{display:grid!important;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center}
-nav>div{justify-self:end}
-.avatar{width:240px;height:240px;border-radius:50%;object-fit:cover;object-position:50% 50%;border:2px solid color-mix(in srgb,var(--ink) 70%,transparent);display:block}
-@media(max-width:640px){nav{grid-template-columns:minmax(0,1fr) auto}nav>div{grid-column:1/-1;justify-self:start}.avatar{width:170px;height:170px}}
-
-/* centered layout */
-.wrap{max-width:1100px;margin:0 auto}
-.hero,section:not(.hero):not(.gift),.about,.split,#listen{display:block!important;text-align:center}
-section:not(.hero):not(.gift) h2{margin:0 auto 1.25rem!important}
-.lede,.about p,.split p{margin-left:auto!important;margin-right:auto!important}
-.about>div+div{margin-top:1rem}
-.dots{justify-content:center}
-.work{grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))!important;text-align:center}
-.player{display:block;max-width:820px;margin:1.25rem auto 0!important}
-section:not(.hero):not(.gift){display:flex!important;flex-direction:column;align-items:center}
-section:not(.hero):not(.gift)>*{width:100%}
-section:not(.hero):not(.gift) h2{display:block;font:italic 400 clamp(1.8rem,3.5vw,2.4rem)/1.1 "EB Garamond",Garamond,Georgia,serif!important;margin:0 auto 1.5rem!important}
-/* swipe carousel */
-.carousel{position:relative}
-.gallery{columns:auto!important;display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;padding:4px 0 10px;scrollbar-width:none;overscroll-behavior-x:contain}
-.gallery::-webkit-scrollbar{display:none}
-.gallery:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:12px}
-.ph{flex:0 0 auto;width:auto!important;margin:0!important;scroll-snap-align:center;cursor:default!important;border-radius:12px}
-.ph img{height:min(68vh,560px)!important;width:auto!important;max-width:88vw;object-fit:cover}
-.ph:hover img{opacity:1!important}
-.nav-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:color-mix(in srgb,#fbeef6 85%,transparent);color:#3a1650;font:400 28px/1 "EB Garamond",Georgia,serif;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.25)}
-.nav-arrow.prev{left:8px}.nav-arrow.next{right:8px}
-.nav-arrow:hover{background:#fbeef6}
-.count{margin:.6rem 0 0;color:var(--soft);font-size:.95rem}
-@media(hover:none){.nav-arrow{display:none}}
-@media(max-width:640px){.ph img{height:min(60vh,440px)!important}}
-/* mobile: compact header, hamburger, photo grid */
-.burger{display:none}
-@media(max-width:640px){
-nav{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important;padding:.9rem 0!important;gap:.5rem!important}
-h1.brand{font-size:1.15rem!important}
-.avatar{width:64px!important;height:64px!important;border-width:1.5px!important}
-.burger{display:flex;flex-direction:column;justify-content:center;gap:5px;justify-self:end;width:40px;height:40px;padding:8px;border:0;background:none;cursor:pointer}
-.burger span{display:block;height:2px;width:100%;background:var(--ink);border-radius:2px;transition:transform .25s,opacity .2s}
-.burger[aria-expanded=true] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
-.burger[aria-expanded=true] span:nth-child(2){opacity:0}
-.burger[aria-expanded=true] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
-nav>.menu{display:none!important;grid-column:1/-1;justify-self:stretch!important;flex-direction:column;align-items:center;gap:.9rem!important;padding:.75rem 0 .5rem;font-size:1.15rem}
-nav>.menu.open{display:flex!important}
-.carousel .nav-arrow,.count{display:none!important}
-.gallery{display:grid!important;grid-template-columns:repeat(3,1fr);gap:6px!important;overflow:visible!important;scroll-snap-type:none!important;padding:0!important}
-.ph{width:100%!important;border-radius:6px!important;aspect-ratio:1}
-.ph img{width:100%!important;height:100%!important;max-width:none!important;object-fit:cover}
-}
-#work>.link{border-bottom:0!important;text-decoration:none!important;width:auto!important;align-self:center;background:#fbeef6;color:#3a1650!important;padding:.7rem 1.8rem!important;border-radius:999px;font-size:16px!important;box-shadow:0 2px 12px rgba(0,0,0,.18);transition:transform .15s,background .15s}
-#work>.link:hover{background:#fff;transform:translateY(-1px)}
-</style>
-</head>
-<body>
-<div class="wash" aria-hidden="true"><i></i><i></i><i></i></div>
-<div class="wrap">
-<nav><h1 class="brand">Samsam Dirie</h1><img class="avatar" src="assets/avatar.jpg" alt="Samsam Dirie" width="240" height="240"><button type="button" class="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button><div id="menu" class="menu"><a href="#about">about</a><a href="#photos">photos</a><a href="#work">work</a><a href="#hello">say hello</a></div></nav>
-<section id="about"><h2>about</h2>
-<div class="about">
-<div><p>I'm a first-generation Somali-American: <span class="ab">PA</span> born, <span class="ab">MN</span> raised, currently living in <span class="ab">NYC</span>. I studied Computer Science at Tufts University and now work as a software engineer at Microsoft, on the AI infrastructure behind Microsoft 365 Copilot.</p>
-<p>novice diskjockey, pickleball convert, learning to throw pots on the wheel, always looking for the next good meal.</p>
-</div>
-<div><p>when i'm not working:</p>
-<ul class="dots"><li>film</li><li>travel</li><li>pickleball</li><li>diskjockey</li><li>wheel-thrown ceramics</li><li>music</li></ul></div>
-</div></section>
-<section class="gift" aria-label="a little gift">
-<button type="button" id="giftbtn" class="giftbtn" aria-expanded="false" aria-controls="giftq">
-<span class="flower" aria-hidden="true">🎁</span>
-<span class="gl">a little something for you</span></button>
-<figure id="giftq" class="giftq" hidden><blockquote id="qt"></blockquote><figcaption id="qa"></figcaption><button type="button" id="qnext" class="qnext">another maahmaah</button></figure>
-</section>
-<section id="photos"><h2>photos</h2>
-<div class="carousel"><button type="button" class="nav-arrow prev" aria-label="Previous photo">‹</button><div class="gallery" tabindex="0" aria-label="photo gallery, swipe or use arrow keys">
-<div class="ph"><img src="assets/photos/02.jpg" alt="clear turquoise lake water below forested hills" width="769" height="1024" loading="lazy"></div>
-<div class="ph"><img src="assets/photos/10.jpg" alt="hands with geometric henna" width="768" height="1024" loading="lazy"></div>
-<div class="ph"><img src="assets/photos/13.jpg" alt="carved wooden doors on a white wall" width="768" height="1024" loading="lazy"></div>
-<div class="ph"><img src="assets/photos/08.jpg" alt="a painted boat with blue star flags in shallow water" width="768" height="1024" loading="lazy"></div>
-<div class="ph"><img src="assets/photos/06.jpg" alt="camels walking down a city street" width="857" height="1100" loading="lazy"></div>
-<div class="ph"><img src="assets/photos/22.jpg" alt="a turquoise mountain lake below a snowy peak" width="768" height="1024" loading="lazy"></div>
-<div class="ph"><img src="assets/photos/19.jpg" alt="the sphinx with pyramids behind it" width="1024" height="768" loading="lazy"></div>
-<div class="ph"><img src="assets/photos/01.jpg" alt="a trail through green brush down to a misty beach" width="769" height="1024" loading="lazy"></div>
-<div class="ph"><img src="assets/photos/12.jpg" alt="carved wooden chests trimmed in brass" width="768" height="1024" loading="lazy"></div>
-<div class="ph"><img src="assets/photos/04.jpg" alt="a yellow flower field under a blue sky with pines" width="1024" height="768" loading="lazy"></div>
-<div class="ph"><img src="assets/photos/09.jpg" alt="a city of low rooftops at dusk" width="1024" height="768" loading="lazy"></div>
-<div class="ph"><img src="assets/photos/23.jpg" alt="a cozy loft living room with a wooden staircase and woven rugs" width="768" height="1024" loading="lazy"></div>
-<div class="ph"><img src="assets/photos/03.jpg" alt="the sun setting behind mountains over a calm lake" width="825" height="1100" loading="lazy"></div>
-<div class="ph"><img src="assets/photos/21.jpg" alt="a carved stone archway with calligraphy opening onto a garden" width="768" height="1024" loading="lazy"></div>
-<div class="ph"><img src="assets/photos/17.jpg" alt="the view from the cockpit of a small plane" width="768" height="1024" loading="lazy"></div>
-<div class="ph"><img src="assets/photos/11.jpg" alt="a calf on a tiled street under bougainvillea" width="768" height="1024" loading="lazy"></div>
-<div class="ph"><img src="assets/photos/14.jpg" alt="a quiet beach at dusk lined with palms" width="768" height="1024" loading="lazy"></div>
-<div class="ph"><img src="assets/photos/25.jpg" alt="a clear blue mountain lake below rocky peaks" width="768" height="1024" loading="lazy"></div>
-<div class="ph"><img src="assets/photos/16.jpg" alt="an old round stone fort behind fan palms" width="768" height="1024" loading="lazy"></div>
-<div class="ph"><img src="assets/photos/24.jpg" alt="a still alpine lake reflecting evergreens" width="1024" height="768" loading="lazy"></div>
-<div class="ph"><img src="assets/photos/07.jpg" alt="a palm-lined paved walkway in the early evening" width="768" height="1024" loading="lazy"></div>
-<div class="ph"><img src="assets/photos/15.jpg" alt="a thatched house on a rocky edge over green water" width="768" height="1024" loading="lazy"></div>
-<div class="ph"><img src="assets/photos/05.jpg" alt="a painted coat of arms with a white star on a weathered wall" width="768" height="1024" loading="lazy"></div>
-<div class="ph"><img src="assets/photos/20.jpg" alt="an ancient stone amphitheater above the sea" width="768" height="1024" loading="lazy"></div>
-</div><button type="button" class="nav-arrow next" aria-label="Next photo">›</button></div>
-<p class="count" aria-live="polite"></p>
-
-</section>
-<section id="work"><h2>Work</h2>
-<div class="work">
-<div class="card"><span class="when">2024 to now</span><h3>Software Engineer II, Signals</h3><span class="at">Microsoft</span><p>Speeding up the UserContext APIs behind Microsoft 365 Copilot, evaluating how context models change its answers, and making the Compact Signal Store SDK more reliable at billions of signals a day.</p></div>
-<div class="card"><span class="when">2020 to 2024</span><h3>Software Engineer, Hardware as a Service</h3><span class="at">Microsoft</span><p>Raised repair-ticket accuracy across 10 fault codes from 11% to over 95%, built a fleet hardware tracker on Azure, and piloted a two-hour repair window.</p></div>
-<div class="card"><span class="when">Class of 2020</span><h3>B.S. Computer Science</h3><span class="at">Tufts University</span><p>Dean's List, National Society of Black Engineers, WMFO freeform radio, and a year as a Discrete Math teaching assistant.</p></div>
-</div>
-<a class="link" href="resume.pdf">Download my resume (PDF)</a>
-</section>
-<section id="hello" class="split">
-<h2>Say hello</h2>
-<div><p>The best way to reach me is LinkedIn. I'd love to hear from you.</p>
-<a class="pill" href="https://www.linkedin.com/in/sdirie">Message me on LinkedIn</a></div>
-</section>
-<footer>© 2026 Samsam Dirie</footer>
-</div>
-<script>{const g=document.querySelector('.gallery'),ps=[...g.querySelectorAll('.ph')],c=document.querySelector('.count');const cur=()=>{if(g.scrollLeft<8)return 0;if(g.scrollLeft+g.clientWidth>=g.scrollWidth-8)return ps.length-1;let b=0,m=1e9;ps.forEach((p,i)=>{const d=Math.abs(p.offsetLeft+p.offsetWidth/2-(g.scrollLeft+g.clientWidth/2));if(d<m){m=d;b=i}});return b};const go=i=>{i=Math.max(0,Math.min(ps.length-1,i));g.scrollTo({left:ps[i].offsetLeft-(g.clientWidth-ps[i].offsetWidth)/2,behavior:'smooth'})};const upd=()=>{c.textContent=(cur()+1)+' / '+ps.length};document.querySelector('.nav-arrow.prev').addEventListener('click',()=>go(cur()-1));document.querySelector('.nav-arrow.next').addEventListener('click',()=>go(cur()+1));g.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(cur()+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(cur()-1)}});let t;g.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(upd,60)},{passive:true});upd()}</script>
-<script>{const Q=[["Aqoon la'aan waa iftiin la'aan.","Without knowledge, there is no light."],["Nin aan dhul marin dhaayo ma leh.","One who has not travelled has no eyes."],["Far keliya fool ma dhaqdo.","A single finger cannot wash a face."],["Ilko wada jir bay wax ku gooyaan.","Teeth cut only when they work together."],["Talo wadaag waa tolnimo.","Sharing counsel is kinship."]];
-const b=document.getElementById('giftbtn'),f=document.getElementById('giftq'),t=document.getElementById('qt'),a=document.getElementById('qa');let i=Math.floor(Math.random()*Q.length);
-const show=()=>{t.textContent=Q[i][0];a.textContent=Q[i][1]+' · maahmaah';f.style.animation='none';f.offsetWidth;f.style.animation=''};
-b.addEventListener('click',()=>{const o=b.getAttribute('aria-expanded')==='true';if(o){i=(i+1)%Q.length;show();return}b.setAttribute('aria-expanded','true');b.querySelector('.gl').textContent='for you';f.hidden=false;show()});
-document.getElementById('qnext').addEventListener('click',()=>{i=(i+1)%Q.length;show()})}</script>
-<script>{const b=document.querySelector('.burger'),m=document.getElementById('menu');b.addEventListener('click',()=>{const o=m.classList.toggle('open');b.setAttribute('aria-expanded',o)});m.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{m.classList.remove('open');b.setAttribute('aria-expanded','false')}))}</script>
-</body>
-</html>
+body{background:#fff;color:#111;font:16px/1.7 Inter,system-ui,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:3rem 1.5rem 6rem}
+header{display:flex;align-items:center;gap:1rem;margin-bottom:3.5rem}
+header img{width:56px;height:56px;border-radius:50%;object-fit:cover}
+header h1{font-size:1.05rem;font-weight:600;margin:0;line-height:1.3}
+header p{margin:0;color:#555;font-size:14px}
+header nav{margin-left:auto;display:flex;gap:1.2rem;font:13px 'JetBrains Mono',monospace}
+header a{text-decoration:none;color:#555}header a:hover{color:#3b2fc9}
+.row{display:grid;grid-template-columns:180px 1fr;gap:2rem;padding:2.2rem 0;border-top:1px solid #e5e5e5}
+.row>h2{font:500 13px/1.9 'JetBrains Mono',monospace;color:#3b2fc9;margin:0}
+.row p{margin:0 0 1rem;max-width:40rem}
+.hi{font-size:1.6rem;line-height:1.35;font-weight:500;letter-spacing:-.01em;max-width:42rem;margin:0 0 1rem}
+.ints{font:14px 'JetBrains Mono',monospace;color:#333;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:.2rem 1.2rem;margin:0}
+.ints li::before{content:"+ ";color:#3b2fc9}
+.gift{margin-top:1.4rem}
+#gb{font:500 14px Inter;background:#fff;color:#111;border:1px solid #111;border-radius:8px;padding:.55rem .9rem;cursor:pointer}
+#gb:hover{background:#111;color:#fff}
+#gq{margin-top:1rem;padding:1rem 1.2rem;background:#f4f3ff;border-radius:10px}
+#gq blockquote{margin:0;font-weight:600;font-size:1.15rem}
+#gq figcaption{color:#444;font-size:14px;margin:.2rem 0 .5rem}
+#qn{font:13px 'JetBrains Mono',monospace;background:none;border:0;color:#3b2fc9;padding:0;cursor:pointer}
+.ph{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.ph .p{aspect-ratio:1;overflow:hidden}.ph img{width:100%;height:100%;object-fit:cover;filter:saturate(.9);transition:filter .3s,transform .3s}
+.ph .p:hover img{filter:none;transform:scale(1.05)}
+.job{display:grid;grid-template-columns:110px 1fr;gap:1rem;margin-bottom:1.5rem}
+.job .y{font:13px/1.9 'JetBrains Mono',monospace;color:#555}
+.job h3{margin:0;font-size:1rem;font-weight:600}.job .at{color:#555;font-size:14px}.job p{margin:.3rem 0 0;color:#333;font-size:15px}
+.btn{display:inline-block;background:#111;color:#fff;text-decoration:none;padding:.6rem 1rem;border-radius:8px;font-size:14px;font-weight:500}
+.btn.alt{background:#3b2fc9}
+footer{border-top:1px solid #e5e5e5;padding-top:1.5rem;font:12px 'JetBrains Mono',monospace;color:#555}
+@media(max-width:700px){header{flex-wrap:wrap}header nav{margin-left:0;width:100%}.row{grid-template-columns:1fr;gap:.8rem}.ph{grid-template-columns:repeat(3,1fr)}.job{grid-template-columns:1fr;gap:0}}
+</style></head><body>
+<div class="wrap"><header><img src="assets/avatar.jpg" alt="Samsam Dirie" width="56" height="56"><div><h1>samsam dirie</h1><p>software engineer · nyc</p></div><nav><a href="#about">about</a><a href="#photos">photos</a><a href="#work">work</a><a href="#hello">hello</a></nav></header>
+<div class="row" id="about"><h2>about</h2><div><p class="hi">i'm a first-generation somali-american: <span class=up>PA</span> born, <span class=up>MN</span> raised, currently living in <span class=up>NYC</span>. i studied computer science at tufts university and now work as a software engineer at microsoft, on the ai infrastructure behind microsoft 365 copilot.</p><p>novice diskjockey, pickleball convert, learning to throw pots on the wheel, always looking for the next good meal.</p><ul class="ints"><li>film</li><li>travel</li><li>pickleball</li><li>diskjockey</li><li>wheel-thrown ceramics</li><li>music</li></ul><div class="gift"><button type="button" id="gb" aria-expanded="false" aria-controls="gq"><span class="gi" aria-hidden="true">🎁</span> a little something for you</button>
+<figure id="gq" hidden><blockquote id="qt"></blockquote><figcaption id="qa"></figcaption><button type="button" id="qn">another one</button></figure></div></div></div>
+<div class="row" id="photos"><h2>photos</h2><div class="ph"><figure class="p "><img src="assets/photos/02.jpg" alt="clear turquoise lake water below forested hills" width="769" height="1024" loading="lazy"></figure>
+<figure class="p "><img src="assets/photos/10.jpg" alt="hands with geometric henna" width="768" height="1024" loading="lazy"></figure>
+<figure class="p "><img src="assets/photos/13.jpg" alt="carved wooden doors on a white wall" width="768" height="1024" loading="lazy"></figure>
+<figure class="p "><img src="assets/photos/08.jpg" alt="a painted boat with blue star flags in shallow water" width="768" height="1024" loading="lazy"></figure>
+<figure class="p "><img src="assets/photos/06.jpg" alt="camels walking down a city street" width="857" height="1100" loading="lazy"></figure>
+<figure class="p "><img src="assets/photos/22.jpg" alt="a turquoise mountain lake below a snowy peak" width="768" height="1024" loading="lazy"></figure>
+<figure class="p "><img src="assets/photos/19.jpg" alt="the sphinx with pyramids behind it" width="1024" height="768" loading="lazy"></figure>
+<figure class="p "><img src="assets/photos/01.jpg" alt="a trail through green brush down to a misty beach" width="769" height="1024" loading="lazy"></figure>
+<figure class="p "><img src="assets/photos/12.jpg" alt="carved wooden chests trimmed in brass" width="768" height="1024" loading="lazy"></figure>
+<figure class="p "><img src="assets/photos/04.jpg" alt="a yellow flower field under a blue sky with pines" width="1024" height="768" loading="lazy"></figure>
+<figure class="p "><img src="assets/photos/09.jpg" alt="a city of low rooftops at dusk" width="1024" height="768" loading="lazy"></figure>
+<figure class="p "><img src="assets/photos/23.jpg" alt="a cozy loft living room with a wooden staircase and woven rugs" width="768" height="1024" loading="lazy"></figure>
+<figure class="p "><img src="assets/photos/03.jpg" alt="the sun setting behind mountains over a calm lake" width="825" height="1100" loading="lazy"></figure>
+<figure class="p "><img src="assets/photos/21.jpg" alt="a carved stone archway with calligraphy opening onto a garden" width="768" height="1024" loading="lazy"></figure>
+<figure class="p "><img src="assets/photos/17.jpg" alt="the view from the cockpit of a small plane" width="768" height="1024" loading="lazy"></figure>
+<figure class="p "><img src="assets/photos/11.jpg" alt="a calf on a tiled street under bougainvillea" width="768" height="1024" loading="lazy"></figure>
+<figure class="p "><img src="assets/photos/14.jpg" alt="a quiet beach at dusk lined with palms" width="768" height="1024" loading="lazy"></figure>
+<figure class="p "><img src="assets/photos/25.jpg" alt="a clear blue mountain lake below rocky peaks" width="768" height="1024" loading="lazy"></figure>
+<figure class="p "><img src="assets/photos/16.jpg" alt="an old round stone fort behind fan palms" width="768" height="1024" loading="lazy"></figure>
+<figure class="p "><img src="assets/photos/24.jpg" alt="a still alpine lake reflecting evergreens" width="1024" height="768" loading="lazy"></figure>
+<figure class="p "><img src="assets/photos/07.jpg" alt="a palm-lined paved walkway in the early evening" width="768" height="1024" loading="lazy"></figure>
+<figure class="p "><img src="assets/photos/15.jpg" alt="a thatched house on a rocky edge over green water" width="768" height="1024" loading="lazy"></figure>
+<figure class="p "><img src="assets/photos/05.jpg" alt="a painted coat of arms with a white star on a weathered wall" width="768" height="1024" loading="lazy"></figure>
+<figure class="p "><img src="assets/photos/20.jpg" alt="an ancient stone amphitheater above the sea" width="768" height="1024" loading="lazy"></figure></div></div>
+<div class="row" id="work"><h2>work</h2><div><div class="job"><span class="y">2024 – now</span><div><h3>software engineer ii, signals</h3><span class="at">microsoft</span><p>speeding up the usercontext apis behind microsoft 365 copilot, evaluating how context models change its answers, and making the compact signal store sdk more reliable at billions of signals a day.</p></div></div><div class="job"><span class="y">2020 – 2024</span><div><h3>software engineer, hardware as a service</h3><span class="at">microsoft</span><p>raised repair-ticket accuracy across 10 fault codes from 11% to over 95%, built a fleet hardware tracker on azure, and piloted a two-hour repair window.</p></div></div><div class="job"><span class="y">2020</span><div><h3>b.s. computer science</h3><span class="at">tufts university</span><p>dean's list, national society of black engineers, wmfo freeform radio, and a year as a discrete math teaching assistant.</p></div></div><a class="btn" href="resume.pdf">download resume (pdf)</a></div></div>
+<div class="row" id="hello"><h2>say hello</h2><div><p>the best way to reach me is linkedin. i'd love to hear from you.</p><a class="btn alt" href="https://www.linkedin.com/in/sdirie">message me on linkedin</a></div></div>
+<footer>© 2026 samsam dirie</footer></div>
+<script>{const Q=[["Aqoon la'aan waa iftiin la'aan.", "Without knowledge, there is no light."], ["Nin aan dhul marin dhaayo ma leh.", "One who has not travelled has no eyes."], ["Far keliya fool ma dhaqdo.", "A single finger cannot wash a face."], ["Ilko wada jir bay wax ku gooyaan.", "Teeth cut only when they work together."], ["Talo wadaag waa tolnimo.", "Sharing counsel is kinship."]];const b=document.getElementById('gb'),f=document.getElementById('gq'),t=document.getElementById('qt'),a=document.getElementById('qa');let i=Math.floor(Math.random()*Q.length);const show=()=>{t.textContent=Q[i][0];a.textContent=Q[i][1]+' · somali maahmaah'};b.addEventListener('click',()=>{if(f.hidden){f.hidden=false;b.setAttribute('aria-expanded','true');show()}else{i=(i+1)%Q.length;show()}});document.getElementById('qn').addEventListener('click',()=>{i=(i+1)%Q.length;show()})}</script>
+</body></html>
