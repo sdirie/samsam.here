@@ -38,6 +38,21 @@ header a{text-decoration:none;color:#555}header a:hover{color:#3b2fc9}
 .btn.alt{background:#3b2fc9}
 footer{border-top:1px solid #e5e5e5;padding-top:1.5rem;font:12px 'JetBrains Mono',monospace;color:#555}
 @media(max-width:700px){header{flex-wrap:wrap}header nav{margin-left:0;width:100%}.row{grid-template-columns:1fr;gap:.8rem}.ph{grid-template-columns:repeat(2,1fr)}.job{grid-template-columns:1fr;gap:0}}
+.ph .p{cursor:zoom-in}
+#lb{position:fixed;inset:0;z-index:50;background:rgba(10,10,14,.96);display:flex;flex-direction:column}
+#lb[hidden]{display:none}
+#lbt{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain}
+#lbt::-webkit-scrollbar{display:none}
+#lbt figure{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:3.5rem 1rem 1rem;box-sizing:border-box}
+#lbt img{max-width:100%;max-height:calc(100vh - 8rem);max-height:calc(100dvh - 8rem);object-fit:contain;border-radius:4px}
+#lbt figcaption{color:#bbb;font:13px/1.4 Inter,sans-serif;margin-top:.7rem;text-align:center;max-width:40rem}
+#lb button{position:absolute;background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:999px;width:44px;height:44px;font:22px/44px Inter,sans-serif;cursor:pointer;padding:0}
+#lb button:hover{background:rgba(255,255,255,.25)}
+#lbx{top:12px;right:12px}
+#lbp{left:16px;top:50%;transform:translateY(-50%)}
+#lbn{right:16px;top:50%;transform:translateY(-50%)}
+#lbc{position:absolute;top:22px;left:20px;color:#bbb;font:12px "JetBrains Mono",monospace}
+@media(max-width:700px){#lbp,#lbn{display:none}}
 </style></head><body>
 <div class="wrap"><header><img src="assets/avatar.jpg" alt="Samsam Dirie" width="84" height="84"><div><h1>samsam dirie</h1><p>software engineer · nyc</p></div><nav><a href="#about">about</a><a href="#photos">photos</a><a href="#work">work</a><a href="#hello">hello</a></nav></header>
 <div class="row" id="about"><h2>about</h2><div><p class="ab">i'm a first-generation somali-american: <span class=up>PA</span> born, <span class=up>MN</span> raised, currently living in <span class=up>NYC</span>. i studied computer science at tufts and now work as a software engineer at microsoft on the ai infrastructure behind microsoft 365 copilot. off the clock i'm a novice diskjockey, a pickleball convert, and learning to throw pots on the wheel.</p><ul class="ints"><li>film</li><li>travel</li><li>pickleball</li><li>diskjockey</li><li>wheel-thrown ceramics</li><li>music</li></ul><div class="gift"><button type="button" id="gb" aria-expanded="false" aria-controls="gq"><span class="gi" aria-hidden="true">🎁</span> a little something for you</button>
@@ -70,4 +85,17 @@ footer{border-top:1px solid #e5e5e5;padding-top:1.5rem;font:12px 'JetBrains Mono
 <div class="row" id="hello"><h2>say hello</h2><div><p>the best way to reach me is linkedin. i'd love to hear from you.</p><a class="btn alt" href="https://www.linkedin.com/in/sdirie">message me on linkedin</a></div></div>
 <footer>© 2026 samsam dirie</footer></div>
 <script>{const Q=[["Aqoon la'aan waa iftiin la'aan.", "Without knowledge, there is no light."], ["Nin aan dhul marin dhaayo ma leh.", "One who has not travelled has no eyes."], ["Far keliya fool ma dhaqdo.", "A single finger cannot wash a face."], ["Ilko wada jir bay wax ku gooyaan.", "Teeth cut only when they work together."], ["Talo wadaag waa tolnimo.", "Sharing counsel is kinship."]];const b=document.getElementById('gb'),f=document.getElementById('gq'),t=document.getElementById('qt'),a=document.getElementById('qa');let i=Math.floor(Math.random()*Q.length);const show=()=>{t.textContent=Q[i][0];a.replaceChildren(Q[i][1],document.createElement('br'),'— somali maahmaah (proverb)')};b.addEventListener('click',()=>{if(f.hidden){f.hidden=false;b.setAttribute('aria-expanded','true');show()}else{i=(i+1)%Q.length;show()}});document.getElementById('qn').addEventListener('click',()=>{i=(i+1)%Q.length;show()})}</script>
+<div id="lb" hidden role="dialog" aria-modal="true" aria-label="photo gallery"><span id="lbc"></span><div id="lbt"></div><button type="button" id="lbx" aria-label="close">×</button><button type="button" id="lbp" aria-label="previous photo">‹</button><button type="button" id="lbn" aria-label="next photo">›</button></div>
+<script>{const P=[...document.querySelectorAll('.ph .p img')],lb=document.getElementById('lb'),tr=document.getElementById('lbt'),c=document.getElementById('lbc');let last=null;
+P.forEach((im,k)=>{const f=document.createElement('figure'),i=document.createElement('img');i.src=im.getAttribute('src');i.alt=im.alt;i.loading='lazy';const cap=document.createElement('figcaption');cap.textContent=im.alt;f.append(i,cap);tr.append(f);
+const p=im.closest('.p');p.tabIndex=0;p.setAttribute('role','button');p.setAttribute('aria-label','open photo: '+im.alt);const go=()=>open(k);p.addEventListener('click',go);p.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
+const idx=()=>Math.round(tr.scrollLeft/tr.clientWidth),upd=()=>{c.textContent=(idx()+1)+' / '+P.length};
+const to=(k,sm)=>{k=(k+P.length)%P.length;tr.scrollTo({left:k*tr.clientWidth,behavior:sm?'smooth':'instant'})};
+function open(k){last=document.activeElement;lb.hidden=false;document.body.style.overflow='hidden';to(k,false);upd();document.getElementById('lbx').focus()}
+function close(){lb.hidden=true;document.body.style.overflow='';last&&last.focus()}
+tr.addEventListener('scroll',upd,{passive:true});
+document.getElementById('lbx').onclick=close;document.getElementById('lbp').onclick=()=>to(idx()-1,true);document.getElementById('lbn').onclick=()=>to(idx()+1,true);
+tr.addEventListener('click',e=>{if(e.target.tagName!=='IMG')close()});
+document.addEventListener('keydown',e=>{if(lb.hidden)return;if(e.key==='Escape')close();else if(e.key==='ArrowRight')to(idx()+1,true);else if(e.key==='ArrowLeft')to(idx()-1,true)});
+addEventListener('resize',()=>{if(!lb.hidden)to(idx(),false)})}</script>
 </body></html>
